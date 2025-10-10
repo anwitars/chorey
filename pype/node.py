@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Any, Final, Generic, Protocol, TypeVar
+from typing import Any, Callable, Final, Generic, Protocol, TypeVar, overload
 
 from pype.error import PypelineError
 
@@ -31,28 +31,17 @@ class Node(Generic[Input, Output, FirstInput]):
     """
 
     func: Final[NodeFunc[Input, Output]]
+    """ The function that the node will execute. """
+
+    description: Final[str | None] = None
+    """
+    An optional description of what the node does. Will be displayed in the graph output.
+    """
+
     _previous: "Node[Any, Input, FirstInput] | None" = field(default=None, init=False)
-
-    _input_type: type[Input] = field(init=False, repr=False)
-    _output_type: type[Output] = field(init=False, repr=False)
-
-    def __post_init__(self) -> None:
-        from inspect import signature
-
-        sig = signature(self.func)
-
-        input_parameter = sig.parameters.get("input", None)
-        if input_parameter is None or input_parameter.annotation is sig.empty:
-            raise TypeError(
-                f"Function {self.func} must have a type-annotated 'input' parameter"
-            )
-
-        output_type = sig.return_annotation
-        if output_type is sig.empty:
-            raise TypeError(f"Function {self.func} must have a return type annotation")
-
-        self._input_type = input_parameter.annotation
-        self._output_type = output_type
+    """
+    A reference to the previous node in the chain. None if this is the first node.
+    """
 
     def __call__(self, input: Input) -> Output:
         """
@@ -75,20 +64,91 @@ class Node(Generic[Input, Output, FirstInput]):
         else:
             return self(input)  # type: ignore
 
-    def next(self, func: NodeFunc[Output, R]) -> "Node[Output, R, FirstInput]":
+    @overload
+    def next(
+        self,
+        func: NodeFunc[Output, R],
+        /,
+        *,
+        description: str | None = None,
+    ) -> "Node[Output, R, FirstInput]": ...
+
+    @overload
+    def next(
+        self,
+        func: None = None,
+        /,
+        *,
+        description: str | None = None,
+    ) -> Callable[["NodeFunc[Output, R]"], "Node[Output, R, FirstInput]"]: ...
+
+    def next(
+        self,
+        func: NodeFunc[Output, R] | None = None,
+        /,
+        *,
+        description: str | None = None,
+    ) -> (
+        "Node[Output, R, FirstInput]"
+        | Callable[["NodeFunc[Output, R]"], "Node[Output, R, FirstInput]"]
+    ):
         """
         Chains a new node to the current one, creating a new node that takes the output of the current node
         as its input.
         """
 
-        next_node = Node(func)
+        if func is None:
+
+            def wrapper(
+                f: NodeFunc[Output, R],
+            ) -> "Node[Output, R, FirstInput]":
+                next_node = Node(f, description=description)
+                next_node._previous = self
+                return next_node
+
+            return wrapper
+
+        next_node = Node(func, description=description)
         next_node._previous = self
         return next_node
 
 
-def node(func: NodeFunc[Input, Output]) -> Node[Input, Output, Input]:
+@overload
+def node(
+    func: NodeFunc[Input, Output],
+    /,
+    *,
+    description: str | None = None,
+) -> Node[Input, Output, Input]: ...
+
+
+@overload
+def node(
+    func: None = None,
+    /,
+    *,
+    description: str | None = None,
+) -> Callable[[NodeFunc[Input, Output]], Node[Input, Output, Input]]: ...
+
+
+def node(
+    func: NodeFunc[Input, Output] | None = None,
+    /,
+    *,
+    description: str | None = None,
+) -> (
+    Node[Input, Output, Input]
+    | Callable[[NodeFunc[Input, Output]], Node[Input, Output, Input]]
+):
     """
     Sets up the initial node in the processing pipeline.
     """
 
-    return Node(func)
+    if func is None:
+
+        def wrapper(f: NodeFunc[Input, Output]) -> Node[Input, Output, Input]:
+            return Node(f, description=description)
+
+        return wrapper
+
+    return Node(func, description=description)
