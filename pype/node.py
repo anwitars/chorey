@@ -1,5 +1,16 @@
 from dataclasses import dataclass, field
-from typing import Any, Callable, Final, Generic, Protocol, TypeVar, overload
+from types import CoroutineType
+from typing import (
+    Any,
+    Awaitable,
+    Callable,
+    Coroutine,
+    Final,
+    Generic,
+    Protocol,
+    TypeVar,
+    overload,
+)
 
 from pype.error import PypelineError
 from pype.utils import get_node_name
@@ -38,7 +49,7 @@ class NodeFunc(Protocol[Input, Output]):
     Describes a function that takes an input of type `Input` and returns an output of type `Output`.
     """
 
-    def __call__(self, input: Input) -> Output: ...
+    def __call__(self, input: Input) -> Awaitable[Output]: ...
 
 
 @dataclass
@@ -70,26 +81,26 @@ class Node(Generic[Input, Output, FirstInput]):
     The name of the next node in the chian. Only used to prevent multiple next nodes from being added.
     """
 
-    def __call__(self, input: Input) -> Output:
+    async def __call__(self, input: Input) -> Output:
         """
         Calls the node's function with the given input and returns the output.
         """
 
         try:
-            return self.func(input)
+            return await self.func(input)
         except Exception as e:
             raise PypelineError(node=self, original_exception=e, input=input) from e
 
-    def feed(self, input: FirstInput) -> Output:
+    async def feed(self, input: FirstInput) -> Output:
         """
         Feeds the input through the chain of nodes, starting from the first node to the current one.
         """
 
         if self._previous is not None:
-            intermediate = self._previous.feed(input)
-            return self(intermediate)
+            intermediate = await self._previous.feed(input)
+            return await self(intermediate)
         else:
-            return self(input)  # type: ignore
+            return await self(input)  # type: ignore
 
     @overload
     def next(
@@ -193,4 +204,4 @@ def node(
 
         return wrapper
 
-    return Node(func, description=description)
+    return Node(func, description=description)  # type: ignore

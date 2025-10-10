@@ -1,78 +1,85 @@
-from pytest import raises
+from typing import Awaitable
+
+from pytest import mark, raises
 
 from pype.node import Node, NodeAlreadyHasNextError, node
 
 
-def _multiply_by_two(input: int) -> int:
+async def _multiply_by_two(input: int) -> int:
     return input * 2
 
 
-def test_basic():
+@mark.asyncio
+async def test_basic():
     step = Node(_multiply_by_two)
-    assert step(3) == 6
+    assert await step(3) == 6
 
 
-def test_decorator():
+@mark.asyncio
+async def test_decorator():
     step = node(_multiply_by_two)
-    assert step(4) == 8
+    assert await step(4) == 8
 
     @node
-    def step(input: int) -> int:
+    async def step(input: int) -> int:
         return input + 3
 
-    assert step(4) == 7
+    assert await step(4) == 7
 
 
-def test_feed():
+@mark.asyncio
+async def test_feed():
     @node
-    def first(input: str) -> int:
+    async def first(input: str) -> int:
         return len(input)
 
     @first.next
-    def second(input: int) -> int:
-        return input * 2
+    def second(input: int) -> Awaitable[int]:
+        return _multiply_by_two(input)
 
     @second.next
-    def third(input: int) -> bool:
+    async def third(input: int) -> bool:
         return input > 5
 
-    assert first.feed("hello") == 5
-    assert second.feed("hello") == 10
-    assert third.feed("hello") is True
+    assert await first.feed("hello") == 5
+    assert await second.feed("hello") == 10
+    assert await third.feed("hello") is True
 
 
-def test_feed_pure_functions():
-    def first(input: str) -> int:
+@mark.asyncio
+async def test_feed_pure_functions():
+    async def first(input: str) -> int:
         return len(input)
 
-    def second(input: int) -> int:
+    async def second(input: int) -> int:
         return input * 2
 
-    def third(input: int) -> bool:
+    async def third(input: int) -> bool:
         return input > 5
 
     pipeline = node(first).next(second).next(third)
 
-    assert pipeline.feed("hello") is True
+    assert await pipeline.feed("hello") is True
 
 
-def test_exception_handling():
+@mark.asyncio
+async def test_exception_handling():
     from pype.error import PypelineError
 
-    def first(input: int) -> int:
+    async def first(input: int) -> int:
         return input
 
-    def second(input: int) -> int:
+    async def second(input: int) -> int:
         _ = input
         raise ValueError("second")
 
-    def third(input: int) -> int:
+    async def third(input: int) -> int:
         return input
 
     pipeline = node(first).next(second).next(third)
 
     with raises(PypelineError) as exc_info:
-        pipeline.feed(3)
+        await pipeline.feed(3)
 
     assert exc_info.value.node_name == "second"
     assert exc_info.value.input == 3
@@ -81,7 +88,9 @@ def test_exception_handling():
     assert exc_info.value.original_exception.args[0] == "second"
 
 
-def test_multithreading():
+@mark.asyncio
+async def test_multithreading():
+    import asyncio
     import threading
     import time
     from concurrent.futures import ThreadPoolExecutor
@@ -102,12 +111,12 @@ def test_multithreading():
     class State:
         counter: Final[Counter] = field(default_factory=Counter, init=False)
 
-    def first(input: State) -> State:
+    async def first(input: State) -> State:
         time.sleep(0.001)  # Simulate some processing delay
         input.counter.increment()
         return input
 
-    def second(input: State) -> State:
+    async def second(input: State) -> State:
         time.sleep(0.001)  # Simulate some processing delay
         input.counter.increment()
         return input
@@ -115,22 +124,26 @@ def test_multithreading():
     pipeline = node(first).next(second)
     state = State()
 
-    with ThreadPoolExecutor(max_workers=5) as executor:
-        futures = [executor.submit(pipeline.feed, state) for _ in range(1000)]
+    def run_pipeline():
+        asyncio.run(pipeline.feed(state))
+
+    with ThreadPoolExecutor(max_workers=10) as executor:
+        futures = [executor.submit(run_pipeline) for _ in range(1000)]
         for future in futures:
             future.result()
 
     assert state.counter.value == 2000
 
 
-def test_already_has_next():
-    def first(input: int) -> int:
+@mark.asyncio
+async def test_already_has_next():
+    async def first(input: int) -> int:
         return input
 
-    def second(input: int) -> int:
+    async def second(input: int) -> int:
         return input
 
-    def second_again(input: int) -> int:
+    async def second_again(input: int) -> int:
         return input
 
     first_node = node(first)
