@@ -2,6 +2,28 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Final, Generic, Protocol, TypeVar, overload
 
 from pype.error import PypelineError
+from pype.utils import get_node_name
+
+
+class NodeAlreadyHasNextError(Exception):
+    """
+    Exception raised when trying to add a next node to a node that already has one.
+    """
+
+    node_name: str
+    current_next_name: str
+    next_name: str
+
+    def __init__(self, node_name: str, current_next_name: str, next_name: str) -> None:
+        super().__init__(
+            f"'{next_name}' cannot be set as next node for '{node_name}' because it already has "
+            f"'{current_next_name}' as next node."
+        )
+
+        self.node_name = node_name
+        self.current_next_name = current_next_name
+        self.next_name = next_name
+
 
 Input = TypeVar("Input", contravariant=True)
 Output = TypeVar("Output", covariant=True)
@@ -41,6 +63,11 @@ class Node(Generic[Input, Output, FirstInput]):
     _previous: "Node[Any, Input, FirstInput] | None" = field(default=None, init=False)
     """
     A reference to the previous node in the chain. None if this is the first node.
+    """
+
+    _next_name: str | None = field(default=None, init=False)
+    """
+    The name of the next node in the chian. Only used to prevent multiple next nodes from being added.
     """
 
     def __call__(self, input: Input) -> Output:
@@ -102,15 +129,30 @@ class Node(Generic[Input, Output, FirstInput]):
             def wrapper(
                 f: NodeFunc[Output, R],
             ) -> "Node[Output, R, FirstInput]":
+
                 next_node = Node(f, description=description)
                 next_node._previous = self
+                self._handle_next_name(next_node)
+
                 return next_node
 
             return wrapper
 
         next_node = Node(func, description=description)
         next_node._previous = self
+        self._handle_next_name(next_node)
+
         return next_node
+
+    def _handle_next_name(self, next: "Node") -> None:
+        next_name = get_node_name(next)
+
+        if self._next_name is not None:
+            raise NodeAlreadyHasNextError(
+                get_node_name(self), self._next_name, next_name
+            )
+
+        self._next_name = next_name
 
 
 @overload
