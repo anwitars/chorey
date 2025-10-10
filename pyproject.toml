@@ -9,8 +9,15 @@ requires-python = ">=3.12"
 dependencies = [
 ]
 
+[tool.poetry.scripts]
+pype = "pype.cli:cli"
+
 [project.optional-dependencies]
 display = [
+    "rich (>=14.2.0,<15.0.0)"
+]
+cli = [
+    "typer (>=0.19.2,<0.20.0)",
     "rich (>=14.2.0,<15.0.0)"
 ]
 
