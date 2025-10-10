@@ -34,3 +34,12 @@ def get_input_output_type_from_node(
         raise TypeError(f"Function {func_name} must have a return type annotation")
 
     return input_parameter.annotation, output_type
+
+
+class MissingFeatureError(Exception):
+    """
+    Exception raised when a required feature is missing.
+    """
+
+    def __init__(self, feature: str) -> None:
+        super().__init__(f"Missing required feature for pype: {feature}")

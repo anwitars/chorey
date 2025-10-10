@@ -1,7 +1,11 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from pype.utils import get_input_output_type_from_node, get_node_name
+from pype.utils import (
+    MissingFeatureError,
+    get_input_output_type_from_node,
+    get_node_name,
+)
 
 if TYPE_CHECKING:
     from pype.node import Node
@@ -16,9 +20,12 @@ class _TableNode:
 
 
 def print_table_from_node(node: "Node") -> None:
-    from rich import box
-    from rich.console import Console
-    from rich.table import Table
+    try:
+        from rich import box
+        from rich.console import Console
+        from rich.table import Table
+    except ImportError as e:
+        raise MissingFeatureError("display") from e
 
     table_nodes: list[_TableNode] = []
 
