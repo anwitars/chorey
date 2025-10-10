@@ -1,5 +1,7 @@
 from dataclasses import dataclass, field
-from typing import Any, Generic, Protocol, TypeVar
+from typing import Any, Final, Generic, Protocol, TypeVar
+
+from pype.error import PypelineError
 
 Input = TypeVar("Input", contravariant=True)
 Output = TypeVar("Output", covariant=True)
@@ -28,15 +30,39 @@ class Node(Generic[Input, Output, FirstInput]):
         throughout the chain of nodes.
     """
 
-    func: NodeFunc[Input, Output]
+    func: Final[NodeFunc[Input, Output]]
     _previous: "Node[Any, Input, FirstInput] | None" = field(default=None, init=False)
+
+    _input_type: type[Input] = field(init=False, repr=False)
+    _output_type: type[Output] = field(init=False, repr=False)
+
+    def __post_init__(self) -> None:
+        from inspect import signature
+
+        sig = signature(self.func)
+
+        input_parameter = sig.parameters.get("input", None)
+        if input_parameter is None or input_parameter.annotation is sig.empty:
+            raise TypeError(
+                f"Function {self.func} must have a type-annotated 'input' parameter"
+            )
+
+        output_type = sig.return_annotation
+        if output_type is sig.empty:
+            raise TypeError(f"Function {self.func} must have a return type annotation")
+
+        self._input_type = input_parameter.annotation
+        self._output_type = output_type
 
     def __call__(self, input: Input) -> Output:
         """
         Calls the node's function with the given input and returns the output.
         """
 
-        return self.func(input)
+        try:
+            return self.func(input)
+        except Exception as e:
+            raise PypelineError(node=self, original_exception=e, input=input) from e
 
     def feed(self, input: FirstInput) -> Output:
         """
@@ -66,26 +92,3 @@ def node(func: NodeFunc[Input, Output]) -> Node[Input, Output, Input]:
     """
 
     return Node(func)
-
-
-@node
-def first_node(input: str) -> int:
-    print(f"First node received input: {input}")
-    return len(input)
-
-
-@first_node.next
-def second_node(input: int) -> float:
-    print(f"Second node received input: {input}")
-    return input * 2.5
-
-
-@second_node.next
-def third_node(input: float) -> str:
-    print(f"Third node received input: {input}")
-    return f"Final output: {input}"
-
-
-if __name__ == "__main__":
-    result = third_node.feed("Hello, World!")
-    print(result)
