@@ -1,11 +1,7 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from pype.utils import (
-    MissingFeatureError,
-    get_input_output_type_from_node,
-    get_node_name,
-)
+from pype.utils import MissingFeatureError, get_input_output_type_from_node
 
 if TYPE_CHECKING:
     from pype.node import Node
@@ -28,7 +24,7 @@ def _get_node_chain(node: "Node") -> list[_NodeDesc]:
 
         chain.append(
             _NodeDesc(
-                name=get_node_name(current),
+                name=current.name,
                 from_type=input_type.__name__,
                 to_type=output_type.__name__,
                 description=current.description or "",

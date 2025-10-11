@@ -1,19 +1,8 @@
 from dataclasses import dataclass, field
-from types import CoroutineType
-from typing import (
-    Any,
-    Awaitable,
-    Callable,
-    Coroutine,
-    Final,
-    Generic,
-    Protocol,
-    TypeVar,
-    overload,
-)
+from typing import Any, Awaitable, Callable, Final, Generic, Protocol, TypeVar, overload
 
 from pype.error import PypelineError
-from pype.utils import get_node_name
+from pype.utils import get_node_func_name, get_node_name
 
 
 class NodeAlreadyHasNextError(Exception):
@@ -66,6 +55,9 @@ class Node(Generic[Input, Output, FirstInput]):
     func: Final[NodeFunc[Input, Output]]
     """ The function that the node will execute. """
 
+    name: Final[str]
+    """ The name of the node, either given or derived from the function name. """
+
     description: Final[str | None] = None
     """
     An optional description of what the node does. Will be displayed in the graph output.
@@ -109,6 +101,7 @@ class Node(Generic[Input, Output, FirstInput]):
         /,
         *,
         description: str | None = None,
+        name: str | None = None,
     ) -> "Node[Output, R, FirstInput]": ...
 
     @overload
@@ -118,6 +111,7 @@ class Node(Generic[Input, Output, FirstInput]):
         /,
         *,
         description: str | None = None,
+        name: str | None = None,
     ) -> Callable[["NodeFunc[Output, R]"], "Node[Output, R, FirstInput]"]: ...
 
     def next(
@@ -126,6 +120,7 @@ class Node(Generic[Input, Output, FirstInput]):
         /,
         *,
         description: str | None = None,
+        name: str | None = None,
     ) -> (
         "Node[Output, R, FirstInput]"
         | Callable[["NodeFunc[Output, R]"], "Node[Output, R, FirstInput]"]
@@ -141,7 +136,7 @@ class Node(Generic[Input, Output, FirstInput]):
                 f: NodeFunc[Output, R],
             ) -> "Node[Output, R, FirstInput]":
 
-                next_node = Node(f, description=description)
+                next_node = node(f, description=description, name=name)
                 next_node._previous = self
                 self._handle_next_name(next_node)
 
@@ -149,7 +144,7 @@ class Node(Generic[Input, Output, FirstInput]):
 
             return wrapper
 
-        next_node = Node(func, description=description)
+        next_node = node(func, description=description, name=name)
         next_node._previous = self
         self._handle_next_name(next_node)
 
@@ -172,6 +167,7 @@ def node(
     /,
     *,
     description: str | None = None,
+    name: str | None = None,
 ) -> Node[Input, Output, Input]: ...
 
 
@@ -181,6 +177,7 @@ def node(
     /,
     *,
     description: str | None = None,
+    name: str | None = None,
 ) -> Callable[[NodeFunc[Input, Output]], Node[Input, Output, Input]]: ...
 
 
@@ -189,6 +186,7 @@ def node(
     /,
     *,
     description: str | None = None,
+    name: str | None = None,
 ) -> (
     Node[Input, Output, Input]
     | Callable[[NodeFunc[Input, Output]], Node[Input, Output, Input]]
@@ -200,8 +198,8 @@ def node(
     if func is None:
 
         def wrapper(f: NodeFunc[Input, Output]) -> Node[Input, Output, Input]:
-            return Node(f, description=description)
+            return Node(f, description=description, name=name or get_node_func_name(f))
 
         return wrapper
 
-    return Node(func, description=description)  # type: ignore
+    return Node(func, description=description, name=name or get_node_func_name(func))

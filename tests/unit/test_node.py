@@ -11,7 +11,7 @@ async def _multiply_by_two(input: int) -> int:
 
 @mark.asyncio
 async def test_basic():
-    step = Node(_multiply_by_two)
+    step = Node(_multiply_by_two, name="Multiply by Two")
     assert await step(3) == 6
 
 
