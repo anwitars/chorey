@@ -44,6 +44,19 @@ def cli():
 
         print_table_from_node(p)
 
+    @pipeline.command()
+    def mermaid(
+        pipeline: str = typer.Argument(..., help="The pipeline to visualize."),
+    ):
+        """
+        Generate a Mermaid diagram of the pipeline.
+        """
+
+        p = _import_pipeline(pipeline)
+        from pype.display import node_to_mermaid
+
+        print(node_to_mermaid(p))
+
     app.add_typer(pipeline, name="pipeline")
 
     app()

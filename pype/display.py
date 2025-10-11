@@ -12,11 +12,33 @@ if TYPE_CHECKING:
 
 
 @dataclass(eq=False)
-class _TableNode:
+class _NodeDesc:
     name: str
     from_type: str
     to_type: str
     description: str
+
+
+def _get_node_chain(node: "Node") -> list[_NodeDesc]:
+    chain: list[_NodeDesc] = []
+
+    current: "Node | None" = node
+    while current is not None:
+        input_type, output_type = get_input_output_type_from_node(current)
+
+        chain.append(
+            _NodeDesc(
+                name=get_node_name(current),
+                from_type=input_type.__name__,
+                to_type=output_type.__name__,
+                description=current.description or "",
+            )
+        )
+
+        current = current._previous
+
+    chain.reverse()
+    return chain
 
 
 def print_table_from_node(node: "Node") -> None:
@@ -27,24 +49,7 @@ def print_table_from_node(node: "Node") -> None:
     except ImportError as e:
         raise MissingFeatureError("display") from e
 
-    table_nodes: list[_TableNode] = []
-
-    current: "Node | None" = node
-    while current is not None:
-        input_type, output_type = get_input_output_type_from_node(current)
-
-        table_nodes.append(
-            _TableNode(
-                name=get_node_name(current),
-                from_type=input_type.__name__,
-                to_type=output_type.__name__,
-                description=current.description or "",
-            )
-        )
-
-        current = current._previous
-
-    table_nodes.reverse()
+    table_nodes: list[_NodeDesc] = _get_node_chain(node)
 
     table = Table(
         title="Processing Pipeline",
@@ -65,3 +70,37 @@ def print_table_from_node(node: "Node") -> None:
 
     console = Console()
     console.print(table)
+
+
+def node_to_mermaid(node: "Node") -> str:
+    lines = ["flowchart TD"]
+
+    mermaid_nodes: list[_NodeDesc] = _get_node_chain(node)
+
+    for i, mermaid_node in enumerate(mermaid_nodes):
+        node_id = f"node{i+1}"
+        current_label = f"<b>{mermaid_node.name}</b>"
+
+        if mermaid_node.description:
+            current_label += f"<br/><sub>{mermaid_node.description}</sub>"
+
+        if i == 0:
+            lines.append(
+                f"    Input[Input] -->|{mermaid_node.from_type}| {node_id}[{current_label}]"
+            )
+
+        inbetween_label = mermaid_node.to_type
+
+        has_next = i < len(mermaid_nodes) - 1
+        if has_next:
+            next_label = mermaid_nodes[i + 1].name
+            next_node_id = f"node{i+2}"
+        else:
+            next_label = "Output"
+            next_node_id = "Output"
+
+        lines.append(
+            f"    {node_id} -->|{inbetween_label}| {next_node_id}[{next_label}]"
+        )
+
+    return "\n".join(lines)
