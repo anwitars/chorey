@@ -1,7 +1,5 @@
 from typing import TYPE_CHECKING, Any
 
-from pype.utils import get_node_name
-
 if TYPE_CHECKING:
     from pype.node import Node
 
@@ -11,10 +9,8 @@ class PypelineError(Exception):
     input: Any
     original_exception: Exception
 
-    def __init__(
-        self, *, node: "Node", input: Any, original_exception: Exception
-    ) -> None:
-        self.node_name = get_node_name(node)
+    def __init__(self, *, node: "Node", input: Any, original_exception: Exception) -> None:
+        self.node_name = node.name
         self.input = input
         self.original_exception = original_exception
 

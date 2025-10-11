@@ -1,7 +1,11 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from pype.utils import MissingFeatureError, get_input_output_type_from_node
+from pype.utils import (
+    MissingFeatureError,
+    get_input_output_type_from_node,
+    get_type_name_for_display,
+)
 
 if TYPE_CHECKING:
     from pype.node import Node
@@ -25,8 +29,8 @@ def _get_node_chain(node: "Node") -> list[_NodeDesc]:
         chain.append(
             _NodeDesc(
                 name=current.name,
-                from_type=input_type.__name__,
-                to_type=output_type.__name__,
+                from_type=get_type_name_for_display(input_type),
+                to_type=get_type_name_for_display(output_type),
                 description=current.description or "",
             )
         )
@@ -81,9 +85,7 @@ def node_to_mermaid(node: "Node") -> str:
             current_label += f"<br/><sub>{mermaid_node.description}</sub>"
 
         if i == 0:
-            lines.append(
-                f"    Input[Input] -->|{mermaid_node.from_type}| {node_id}[{current_label}]"
-            )
+            lines.append(f"    Input[Input] -->|{mermaid_node.from_type}| {node_id}[{current_label}]")
 
         inbetween_label = mermaid_node.to_type
 
@@ -95,8 +97,6 @@ def node_to_mermaid(node: "Node") -> str:
             next_label = "Output"
             next_node_id = "Output"
 
-        lines.append(
-            f"    {node_id} -->|{inbetween_label}| {next_node_id}[{next_label}]"
-        )
+        lines.append(f"    {node_id} -->|{inbetween_label}| {next_node_id}[{next_label}]")
 
     return "\n".join(lines)

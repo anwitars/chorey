@@ -1,4 +1,7 @@
-from typing import TYPE_CHECKING, Any, TypeVar
+from types import NoneType
+from typing import TYPE_CHECKING, Any, TypeVar, get_args, get_origin
+
+from pype.context import PypelineContext
 
 if TYPE_CHECKING:
     from pype.node import Node, NodeFunc
@@ -11,10 +14,6 @@ def get_node_func_name(func: "NodeFunc") -> str:
     return getattr(func, "__name__", repr(func))
 
 
-def get_node_name(node: "Node") -> str:
-    return get_node_func_name(node.func)
-
-
 def get_input_output_type_from_node(
     node: "Node[Input, Output, Any]",
 ) -> tuple[type[Input], type[Output]]:
@@ -25,9 +24,7 @@ def get_input_output_type_from_node(
 
     input_parameter = sig.parameters.get("input", None)
     if input_parameter is None or input_parameter.annotation is sig.empty:
-        raise TypeError(
-            f"Function {func_name} must have a type-annotated 'input' parameter"
-        )
+        raise TypeError(f"Function {func_name} must have a type-annotated 'input' parameter")
 
     output_type = sig.return_annotation
     if output_type is sig.empty:
@@ -43,3 +40,26 @@ class MissingFeatureError(Exception):
 
     def __init__(self, feature: str) -> None:
         super().__init__(f"Missing required feature for pype: {feature}")
+
+
+def get_type_name_for_display(ty: type) -> str:
+    """
+    Get a user-friendly name for a type, suitable for display in the pipeline visualization.
+    """
+
+    # unwrap PypelineContext's data type for display purposes, as context does not matter
+    # in the visualization
+    if get_origin(ty) is PypelineContext:
+        ty, _ = get_args(ty)
+    elif args := get_args(ty):
+        origin = get_origin(ty)
+        if origin is not None:
+            arg_names = ", ".join(get_type_name_for_display(arg) for arg in args)
+            return f"{get_type_name_for_display(origin)}[{arg_names}]"
+    elif ty is NoneType:
+        return "None"
+
+    if hasattr(ty, "__name__"):
+        return ty.__name__
+
+    return str(ty)

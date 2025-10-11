@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Final, Generic, Protocol, TypeVar, overload
 
 from pype.error import PypelineError
-from pype.utils import get_node_func_name, get_node_name
+from pype.utils import get_node_func_name
 
 
 class NodeAlreadyHasNextError(Exception):
@@ -121,10 +121,7 @@ class Node(Generic[Input, Output, FirstInput]):
         *,
         description: str | None = None,
         name: str | None = None,
-    ) -> (
-        "Node[Output, R, FirstInput]"
-        | Callable[["NodeFunc[Output, R]"], "Node[Output, R, FirstInput]"]
-    ):
+    ) -> "Node[Output, R, FirstInput]" | Callable[["NodeFunc[Output, R]"], "Node[Output, R, FirstInput]"]:
         """
         Chains a new node to the current one, creating a new node that takes the output of the current node
         as its input.
@@ -151,14 +148,10 @@ class Node(Generic[Input, Output, FirstInput]):
         return next_node
 
     def _handle_next_name(self, next: "Node") -> None:
-        next_name = get_node_name(next)
-
         if self._next_name is not None:
-            raise NodeAlreadyHasNextError(
-                get_node_name(self), self._next_name, next_name
-            )
+            raise NodeAlreadyHasNextError(self.name, self._next_name, next.name)
 
-        self._next_name = next_name
+        self._next_name = next.name
 
 
 @overload
@@ -187,10 +180,7 @@ def node(
     *,
     description: str | None = None,
     name: str | None = None,
-) -> (
-    Node[Input, Output, Input]
-    | Callable[[NodeFunc[Input, Output]], Node[Input, Output, Input]]
-):
+) -> Node[Input, Output, Input] | Callable[[NodeFunc[Input, Output]], Node[Input, Output, Input]]:
     """
     Sets up the initial node in the processing pipeline.
     """
