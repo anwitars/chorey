@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Generator, Iterator, Protocol, TypeGuard
 
-from pype.utils import MissingFeatureError, get_input_output_type_from_node, get_type_name_for_display
+from pype.utils import MissingFeatureError, get_input_output_type_from_step, get_type_name_for_display
 
 try:
     from uuid import uuid4
@@ -9,7 +9,7 @@ except ImportError as e:
     raise MissingFeatureError("mermaid") from e
 
 if TYPE_CHECKING:
-    from pype import Node
+    from pype import Step
 
 
 class _UnexpectedTypeError(TypeError):
@@ -103,9 +103,9 @@ class _Output(_MermaidNode):
 
 
 @dataclass
-class _Node(_MermaidNode):
+class _Step(_MermaidNode):
     """
-    `Node`'s representation for the mermaid diagram.
+    `Step`'s representation for the mermaid diagram.
     """
 
     name: str
@@ -152,18 +152,18 @@ class _Branch(_MermaidNode):
             # need it to be from end-to-start to generate the edges correctly
             branch = list(reversed(branch))
 
-            # generate the edges up until the last (actually first) node in the branch
+            # generate the edges up until the last (actually first) step in the branch
             for current, next in zip(branch, branch[1:]):
                 yield from current.generate(*next.out_edges)
 
-            # finally, the last node in the branch (actually the first)
+            # finally, the last step in the branch (actually the first)
             # will connect the previous edges to the start of this branch
             yield from branch[-1].generate(*edges)
 
     @property
     def out_edges(self) -> Iterator[_Edge]:
-        # we only need to yield the out_edges of the last node in each branch
-        # because those are the ones that will connect to the next node after the branch
+        # we only need to yield the out_edges of the last step in each branch
+        # because those are the ones that will connect to the next step after the branch
         for branch in self.branches:
             if not branch:
                 continue
@@ -186,38 +186,38 @@ class _Branch(_MermaidNode):
         raise _UnexpectedTypeError(first_generator)
 
 
-def _ensure_generator_type(g: _MermaidGenerator) -> TypeGuard[_Node | _Branch]:
+def _ensure_generator_type(g: _MermaidGenerator) -> TypeGuard[_Step | _Branch]:
     """
-    Currently only `_Node` and `_Branch` are valid types for generators in the mermaid diagram.
+    Currently only `_Step` and `_Branch` are valid types for generators in the mermaid diagram.
     But maybe in the future there will be more types, that is why I generalized almost everything
     in this file.
     """
 
-    return isinstance(g, (_Node, _Branch))
+    return isinstance(g, (_Step, _Branch))
 
 
-def mermaid(node: "Node") -> str:
+def mermaid(step: "Step") -> str:
     """
     Generate a mermaid diagram from a given pipeline.
     The generated string can be used in mermaid live editor:
     https://mermaid.live/
     """
 
-    from pype import Branch, Node
+    from pype import Branch, Step
 
     # the lines of the mermaid diagram
     lines: list[str] = []
     lines.append("flowchart TD")
 
-    def visit(n: "Node | Branch") -> Iterator[_MermaidNode]:
+    def visit(n: "Step | Branch") -> Iterator[_MermaidNode]:
         """
-        Recursively turns a `Node` or `Branch` into their mermaid representation.
+        Recursively turns a `Step` or `Branch` into their mermaid representation.
         """
 
-        if isinstance(n, Node):
-            input_type, output_type = get_input_output_type_from_node(n)
+        if isinstance(n, Step):
+            input_type, output_type = get_input_output_type_from_step(n)
 
-            yield _Node(
+            yield _Step(
                 name=n.name,
                 description=n.description,
                 input_type=get_type_name_for_display(input_type),
@@ -225,7 +225,7 @@ def mermaid(node: "Node") -> str:
             )
         elif isinstance(n, Branch):
             branches: list[list[_MermaidNode]] = []
-            for branch in n.nodes:
+            for branch in n.steps:
                 items: list[_MermaidNode] = []
                 items.extend(collect(branch))
                 branches.append(items)
@@ -233,14 +233,14 @@ def mermaid(node: "Node") -> str:
         else:
             raise _UnexpectedTypeError(n)
 
-    def collect(n: "Node | Branch") -> Iterator[_MermaidNode]:
+    def collect(n: "Step | Branch") -> Iterator[_MermaidNode]:
         """
         Flattens the pipeline into a series of mermaid nodes.
         """
 
         if n._previous is None:
             yield from visit(n)
-        elif isinstance(n._previous, (Node, Branch)):
+        elif isinstance(n._previous, (Step, Branch)):
             yield from collect(n._previous)
             yield from visit(n)
         else:
@@ -248,7 +248,7 @@ def mermaid(node: "Node") -> str:
 
     items: list[_MermaidNode] = []
 
-    pipeline_items = list(collect(node))
+    pipeline_items = list(collect(step))
 
     if (item := pipeline_items[0]) and _ensure_generator_type(item):
         items.append(_Input(out_type=item.input_type))

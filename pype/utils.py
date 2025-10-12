@@ -1,27 +1,27 @@
 from types import NoneType
 from typing import TYPE_CHECKING, Any, TypeVar, get_args, get_origin
 
-from pype._types import NodeFunc
+from pype._types import StepFunc
 from pype.context import PypelineContext
 
 if TYPE_CHECKING:
-    from pype.node import Node
+    from pype.step import Step
 
 Input = TypeVar("Input")
 Output = TypeVar("Output")
 
 
-def get_node_func_name(func: "NodeFunc") -> str:
+def get_step_func_name(func: "StepFunc") -> str:
     return getattr(func, "__name__", repr(func))
 
 
-def get_input_output_type_from_node(
-    node: "Node[Input, Output, Any]",
+def get_input_output_type_from_step(
+    step: "Step[Input, Output, Any]",
 ) -> tuple[type[Input], type[Output]]:
     from inspect import signature
 
-    func_name = get_node_func_name(node.func)
-    sig = signature(node.func)
+    func_name = get_step_func_name(step.func)
+    sig = signature(step.func)
 
     input_parameter = sig.parameters.get("input", None)
     if input_parameter is None or input_parameter.annotation is sig.empty:

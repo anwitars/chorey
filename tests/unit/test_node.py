@@ -2,8 +2,8 @@ from typing import Awaitable
 
 from pytest import mark, raises
 
-from pype import node
-from pype.error import NodeAlreadyHasNextError
+from pype import step
+from pype.error import StepAlreadyHasNextError
 
 
 async def _multiply_by_two(input: int) -> int:
@@ -12,7 +12,7 @@ async def _multiply_by_two(input: int) -> int:
 
 @mark.asyncio
 async def test_feed():
-    @node
+    @step
     async def first(input: str) -> int:
         return len(input)
 
@@ -47,10 +47,10 @@ async def test_branching():
         return " & ".join(input)
 
     pipeline = (
-        node(a)
+        step(a)
         .branch(
-            node(b_a_a).next(b_a_b),
-            node(b_b),
+            step(b_a_a).next(b_a_b),
+            step(b_b),
         )
         .merge(c)
     )
@@ -73,12 +73,12 @@ async def test_exception_handling():
     async def third(input: int) -> int:
         return input
 
-    pipeline = node(first).next(second).next(third)
+    pipeline = step(first).next(second).next(third)
 
     with raises(PypelineError) as exc_info:
         await pipeline.feed(3)
 
-    assert exc_info.value.node_name == "second"
+    assert exc_info.value.step_name == "second"
     assert exc_info.value.input == 3
 
     assert isinstance(exc_info.value.original_exception, ValueError)
@@ -118,7 +118,7 @@ async def test_multithreading():
         input.counter.increment()
         return input
 
-    pipeline = node(first).next(second)
+    pipeline = step(first).next(second)
     state = State()
 
     def run_pipeline():
@@ -143,12 +143,12 @@ async def test_already_has_next():
     async def second_again(input: int) -> int:
         return input
 
-    first_node = node(first)
+    first_node = step(first)
     first_node.next(second)
 
-    with raises(NodeAlreadyHasNextError) as exc_info:
+    with raises(StepAlreadyHasNextError) as exc_info:
         first_node.next(second_again)
 
-    assert exc_info.value.node_name == "first"
+    assert exc_info.value.step_name == "first"
     assert exc_info.value.current_next_name == "second"
     assert exc_info.value.next_name == "second_again"

@@ -2,10 +2,10 @@ import asyncio
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Generic, TypeVar, TypeVarTuple
 
-from pype._types import Feeder, FirstInput, Input, NodeFunc, Output
+from pype._types import Feeder, FirstInput, Input, Output, StepFunc
 
 if TYPE_CHECKING:
-    from pype.node import Node
+    from pype.step import Step
 
 OrderedOutcomes = TypeVarTuple("OrderedOutcomes")
 R = TypeVar("R")
@@ -13,12 +13,12 @@ R = TypeVar("R")
 
 @dataclass
 class Branch(Generic[FirstInput, Input, *OrderedOutcomes], Feeder[FirstInput, Input, tuple[*OrderedOutcomes]]):
-    nodes: list["Node[Input, Any, Any]"] = field(default_factory=list)
+    steps: list["Step[Input, Any, Any]"] = field(default_factory=list)
 
     _previous: Feeder[FirstInput, Input, Any] | None = field(default=None, init=False)
 
     async def __call__(self, input: Input) -> tuple[*OrderedOutcomes]:
-        results = await asyncio.gather(*(node.feed(input) for node in self.nodes))
+        results = await asyncio.gather(*(step.feed(input) for step in self.steps))
         return tuple(results)  # type: ignore
 
     async def feed(
@@ -33,27 +33,27 @@ class Branch(Generic[FirstInput, Input, *OrderedOutcomes], Feeder[FirstInput, In
 
     def add(
         self,
-        func: NodeFunc[Input, Output],
+        func: StepFunc[Input, Output],
         /,
         *,
         name: str | None = None,
     ) -> "Branch[FirstInput, Input, *OrderedOutcomes, Output]":
-        from pype.node import node
+        from pype.step import step
 
-        _node = node(func, name=name)
-        self.nodes.append(_node)
+        _step = step(func, name=name)
+        self.steps.append(_step)
         return self  # type: ignore
 
     def merge(
         self,
-        func: NodeFunc[tuple[*OrderedOutcomes], R],
+        func: StepFunc[tuple[*OrderedOutcomes], R],
         /,
         *,
         name: str | None = None,
         description: str | None = None,
-    ) -> "Node[FirstInput, tuple[*OrderedOutcomes], R]":
-        from pype.node import node
+    ) -> "Step[FirstInput, tuple[*OrderedOutcomes], R]":
+        from pype.step import step
 
-        _node = node(func, name=name, description=description)
-        _node._previous = self  # type: ignore
-        return _node  # type: ignore
+        _step = step(func, name=name, description=description)
+        _step._previous = self  # type: ignore
+        return _step  # type: ignore

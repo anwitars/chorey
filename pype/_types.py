@@ -5,7 +5,7 @@ Input = TypeVar("Input", contravariant=True)
 Output = TypeVar("Output", covariant=True)
 
 
-class NodeFunc(Protocol[Input, Output]):
+class StepFunc(Protocol[Input, Output]):
     """
     An asynchronous function that takes an input of type `Input` and produces an output of type `Output`.
     """

@@ -1,4 +1,4 @@
-from pype.node import Node
+from pype.step import Step
 from pype.utils import MissingFeatureError
 
 
@@ -11,11 +11,11 @@ def _import_cli_deps():
         raise MissingFeatureError("cli") from e
 
 
-def _import_pipeline(path: str) -> Node:
+def _import_pipeline(path: str) -> Step:
     module_path, var_name = path.rsplit(":", 1)
     module = __import__(module_path, fromlist=[var_name])
     var = getattr(module, var_name)
-    if not isinstance(var, Node):
+    if not isinstance(var, Step):
         raise TypeError(f"{path} is not a Node instance")
 
     return var
@@ -32,19 +32,6 @@ def cli():
     pipeline = typer.Typer(help="Commands for working with pipelines.")
 
     @pipeline.command()
-    def table(
-        pipeline: str = typer.Argument(..., help="The pipeline to visualize."),
-    ):
-        """
-        Visualize the structure of a pipeline.
-        """
-
-        p = _import_pipeline(pipeline)
-        from pype.display import print_table_from_node
-
-        print_table_from_node(p)
-
-    @pipeline.command()
     def mermaid(
         pipeline: str = typer.Argument(..., help="The pipeline to visualize."),
     ):
@@ -53,9 +40,9 @@ def cli():
         """
 
         p = _import_pipeline(pipeline)
-        from pype.display import node_to_mermaid
+        from pype.mermaid import mermaid
 
-        print(node_to_mermaid(p))
+        print(mermaid(p))
 
     app.add_typer(pipeline, name="pipeline")
 
