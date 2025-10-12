@@ -1,48 +1,26 @@
 from dataclasses import dataclass, field
-from typing import Any, Awaitable, Callable, Final, Generic, Protocol, TypeVar, overload
+from typing import TYPE_CHECKING, Any, Final, Generic, TypeVar, TypeVarTuple, overload
 
-from pype.error import PypelineError
+from pype._types import Feeder, FirstInput, Input, NodeFunc, Output
+from pype.error import NodeAlreadyHasNextError, PypelineError
 from pype.utils import get_node_func_name
 
-
-class NodeAlreadyHasNextError(Exception):
-    """
-    Exception raised when trying to add a next node to a node that already has one.
-    """
-
-    node_name: str
-    current_next_name: str
-    next_name: str
-
-    def __init__(self, node_name: str, current_next_name: str, next_name: str) -> None:
-        super().__init__(
-            f"'{next_name}' cannot be set as next node for '{node_name}' because it already has "
-            f"'{current_next_name}' as next node."
-        )
-
-        self.node_name = node_name
-        self.current_next_name = current_next_name
-        self.next_name = next_name
-
-
-Input = TypeVar("Input", contravariant=True)
-Output = TypeVar("Output", covariant=True)
-FirstInput = TypeVar("FirstInput", contravariant=True)
+if TYPE_CHECKING:
+    from pype.branch import Branch
 
 T = TypeVar("T")
 R = TypeVar("R")
+Tv = TypeVarTuple("Tv")
 
-
-class NodeFunc(Protocol[Input, Output]):
-    """
-    Describes a function that takes an input of type `Input` and returns an output of type `Output`.
-    """
-
-    def __call__(self, input: Input) -> Awaitable[Output]: ...
+A = TypeVar("A")
+B = TypeVar("B")
+C = TypeVar("C")
+D = TypeVar("D")
+E = TypeVar("E")
 
 
 @dataclass
-class Node(Generic[Input, Output, FirstInput]):
+class Node(Generic[FirstInput, Input, Output], Feeder[FirstInput, Input, Output]):
     """
     Represents a node in a processing pipeline that mutates the data it receives.
     Each node is linked to its previous one to allow chaining of operations.
@@ -63,7 +41,7 @@ class Node(Generic[Input, Output, FirstInput]):
     An optional description of what the node does. Will be displayed in the graph output.
     """
 
-    _previous: "Node[Any, Input, FirstInput] | None" = field(default=None, init=False)
+    _previous: "Feeder[FirstInput, Input, Any] | None" = field(default=None, init=False)
     """
     A reference to the previous node in the chain. None if this is the first node.
     """
@@ -94,7 +72,6 @@ class Node(Generic[Input, Output, FirstInput]):
         else:
             return await self(input)  # type: ignore
 
-    @overload
     def next(
         self,
         func: NodeFunc[Output, R],
@@ -102,50 +79,64 @@ class Node(Generic[Input, Output, FirstInput]):
         *,
         description: str | None = None,
         name: str | None = None,
-    ) -> "Node[Output, R, FirstInput]": ...
-
-    @overload
-    def next(
-        self,
-        func: None = None,
-        /,
-        *,
-        description: str | None = None,
-        name: str | None = None,
-    ) -> Callable[["NodeFunc[Output, R]"], "Node[Output, R, FirstInput]"]: ...
-
-    def next(
-        self,
-        func: NodeFunc[Output, R] | None = None,
-        /,
-        *,
-        description: str | None = None,
-        name: str | None = None,
-    ) -> "Node[Output, R, FirstInput]" | Callable[["NodeFunc[Output, R]"], "Node[Output, R, FirstInput]"]:
+    ) -> "Node[FirstInput, Output, R]":
         """
         Chains a new node to the current one, creating a new node that takes the output of the current node
         as its input.
         """
-
-        if func is None:
-
-            def wrapper(
-                f: NodeFunc[Output, R],
-            ) -> "Node[Output, R, FirstInput]":
-
-                next_node = node(f, description=description, name=name)
-                next_node._previous = self
-                self._handle_next_name(next_node)
-
-                return next_node
-
-            return wrapper
 
         next_node = node(func, description=description, name=name)
         next_node._previous = self
         self._handle_next_name(next_node)
 
         return next_node
+
+    @overload
+    def branch(
+        self,
+        a: "Node[Output, Any, A]",
+    ) -> "Branch[FirstInput, Output, A]": ...
+
+    @overload
+    def branch(
+        self,
+        a: "Node[Output, Any, A]",
+        b: "Node[Output, Any, B]",
+    ) -> "Branch[FirstInput, Output, A, B]": ...
+
+    @overload
+    def branch(
+        self,
+        a: "Node[Output, Any, A]",
+        b: "Node[Output, Any, B]",
+        c: "Node[Output, Any, C]",
+    ) -> "Branch[FirstInput, Output, A, B, C]": ...
+
+    @overload
+    def branch(
+        self,
+        a: "Node[Output, Any, A]",
+        b: "Node[Output, Any, B]",
+        c: "Node[Output, Any, C]",
+        d: "Node[Output, Any, D]",
+    ) -> "Branch[FirstInput, Output, A, B, C, D]": ...
+
+    @overload
+    def branch(
+        self,
+        a: "Node[Output, Any, A]",
+        b: "Node[Output, Any, B]",
+        c: "Node[Output, Any, C]",
+        d: "Node[Output, Any, D]",
+        e: "Node[Output, Any, E]",
+    ) -> "Branch[FirstInput, Output, A, B, C, D, E]": ...
+
+    def branch(self, *args: "Node"):  # type: ignore
+        from pype.branch import Branch
+
+        branch = Branch(nodes=list(args))
+        branch._previous = self
+        return branch
 
     def _handle_next_name(self, next: "Node") -> None:
         if self._next_name is not None:
@@ -154,42 +145,15 @@ class Node(Generic[Input, Output, FirstInput]):
         self._next_name = next.name
 
 
-@overload
 def node(
     func: NodeFunc[Input, Output],
     /,
     *,
     description: str | None = None,
     name: str | None = None,
-) -> Node[Input, Output, Input]: ...
-
-
-@overload
-def node(
-    func: None = None,
-    /,
-    *,
-    description: str | None = None,
-    name: str | None = None,
-) -> Callable[[NodeFunc[Input, Output]], Node[Input, Output, Input]]: ...
-
-
-def node(
-    func: NodeFunc[Input, Output] | None = None,
-    /,
-    *,
-    description: str | None = None,
-    name: str | None = None,
-) -> Node[Input, Output, Input] | Callable[[NodeFunc[Input, Output]], Node[Input, Output, Input]]:
+) -> Node[Input, Input, Output]:
     """
     Sets up the initial node in the processing pipeline.
     """
-
-    if func is None:
-
-        def wrapper(f: NodeFunc[Input, Output]) -> Node[Input, Output, Input]:
-            return Node(f, description=description, name=name or get_node_func_name(f))
-
-        return wrapper
 
     return Node(func, description=description, name=name or get_node_func_name(func))

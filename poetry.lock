@@ -332,6 +332,17 @@ files = [
 ]
 markers = {main = "extra == \"cli\"", test = "python_version == \"3.12\""}
 
+[[package]]
+name = "uuid"
+version = "1.30"
+description = "UUID object and generation functions (Python 2.3 or higher)"
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "uuid-1.30.tar.gz", hash = "sha256:1f87cc004ac5120466f36c5beae48b4c48cc411968eed0eaecd3da82aa96193f"},
+]
+
 [extras]
 cli = ["rich", "typer"]
 display = ["rich"]
@@ -339,4 +350,4 @@ display = ["rich"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12"
-content-hash = "986db5a1a843b4a81435c350eab44f6ad76ce8944492a87409d364ff94e798ac"
+content-hash = "98e012cd0a8a8b90d52594da45443a48003302ef306a1866a10a580168731d4e"

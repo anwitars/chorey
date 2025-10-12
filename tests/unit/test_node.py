@@ -2,29 +2,12 @@ from typing import Awaitable
 
 from pytest import mark, raises
 
-from pype.node import Node, NodeAlreadyHasNextError, node
+from pype import node
+from pype.error import NodeAlreadyHasNextError
 
 
 async def _multiply_by_two(input: int) -> int:
     return input * 2
-
-
-@mark.asyncio
-async def test_basic():
-    step = Node(_multiply_by_two, name="Multiply by Two")
-    assert await step(3) == 6
-
-
-@mark.asyncio
-async def test_decorator():
-    step = node(_multiply_by_two)
-    assert await step(4) == 8
-
-    @node
-    async def step(input: int) -> int:
-        return input + 3
-
-    assert await step(4) == 7
 
 
 @mark.asyncio
@@ -47,19 +30,33 @@ async def test_feed():
 
 
 @mark.asyncio
-async def test_feed_pure_functions():
-    async def first(input: str) -> int:
-        return len(input)
+async def test_branching():
+    async def a(input: int) -> float:
+        return input / 2
 
-    async def second(input: int) -> int:
-        return input * 2
+    async def b_a_a(input: float) -> int:
+        return int(input * 3)
 
-    async def third(input: int) -> bool:
-        return input > 5
+    async def b_a_b(input: int) -> str:
+        return str(input)
 
-    pipeline = node(first).next(second).next(third)
+    async def b_b(input: float) -> str:
+        return f"Value: {input}"
 
-    assert await pipeline.feed("hello") is True
+    async def c(input: tuple[str, str]) -> str:
+        return " & ".join(input)
+
+    pipeline = (
+        node(a)
+        .branch(
+            node(b_a_a).next(b_a_b),
+            node(b_b),
+        )
+        .merge(c)
+    )
+
+    result = await pipeline.feed(10)
+    assert result == "15 & Value: 5.0"
 
 
 @mark.asyncio

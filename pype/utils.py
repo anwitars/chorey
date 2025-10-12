@@ -1,10 +1,11 @@
 from types import NoneType
 from typing import TYPE_CHECKING, Any, TypeVar, get_args, get_origin
 
+from pype._types import NodeFunc
 from pype.context import PypelineContext
 
 if TYPE_CHECKING:
-    from pype.node import Node, NodeFunc
+    from pype.node import Node
 
 Input = TypeVar("Input")
 Output = TypeVar("Output")

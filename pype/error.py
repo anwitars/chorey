@@ -21,3 +21,23 @@ class PypelineError(Exception):
         )
 
         super().__init__("\n".join(message))
+
+
+class NodeAlreadyHasNextError(Exception):
+    """
+    Exception raised when trying to add a next node to a node that already has one.
+    """
+
+    node_name: str
+    current_next_name: str
+    next_name: str
+
+    def __init__(self, node_name: str, current_next_name: str, next_name: str) -> None:
+        super().__init__(
+            f"'{next_name}' cannot be set as next node for '{node_name}' because it already has "
+            f"'{current_next_name}' as next node."
+        )
+
+        self.node_name = node_name
+        self.current_next_name = current_next_name
+        self.next_name = next_name
