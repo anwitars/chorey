@@ -23,9 +23,9 @@ def get_input_output_type_from_step(
     func_name = get_step_func_name(step.func)
     sig = signature(step.func)
 
-    input_parameter = sig.parameters.get("input", None)
+    input_parameter = tuple(sig.parameters.values())[0] if sig.parameters else None
     if input_parameter is None or input_parameter.annotation is sig.empty:
-        raise TypeError(f"Function {func_name} must have a type-annotated 'input' parameter")
+        raise TypeError(f"Function {func_name} must have a type-annotated first parameter")
 
     output_type = sig.return_annotation
     if output_type is sig.empty:
