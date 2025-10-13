@@ -70,12 +70,14 @@ class RoutableMixin(Feeder[FirstInput, Input, Output]):
         self,
         *choices: "Step[Output, Any, _T]",
         selector: Callable[[Output], int],
+        decision_label: str | None = None,
     ) -> "Route[FirstInput, Output, _T]":
         from pype.route import Route
 
         return Route(
             choices=list(choices),
             selector=selector,
+            decision_label=decision_label,
             previous=self,  # type: ignore
         )
 

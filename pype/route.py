@@ -7,15 +7,10 @@ from pype.mixins import BranchableMixin, NextableMixin, RoutableMixin
 if TYPE_CHECKING:
     from pype.step import Step
 
-A = TypeVar("A")
-B = TypeVar("B")
-C = TypeVar("C")
-D = TypeVar("D")
-E = TypeVar("E")
 T = TypeVar("T")
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class Route(
     NextableMixin[FirstInput, Input, Output],
     BranchableMixin[FirstInput, Input, Output],
@@ -24,6 +19,12 @@ class Route(
 ):
     choices: list["Step[Input, Any, Any]"] = field(default_factory=list)
     selector: Callable[[Input], int] = field(default=lambda _: 0)
+
+    decision_label: str | None = field(default=None)
+    """
+    The label to use for the decision point in the mermaid diagram.
+    If None, empty diamond will be used.
+    """
 
     previous: Feeder[FirstInput, Input, Any] | None = field(default=None)
 

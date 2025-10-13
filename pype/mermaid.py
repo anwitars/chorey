@@ -186,14 +186,81 @@ class _Branch(_MermaidNode):
         raise _UnexpectedTypeError(first_generator)
 
 
-def _ensure_generator_type(g: _MermaidGenerator) -> TypeGuard[_Step | _Branch]:
+@dataclass
+class _Route(_MermaidNode):
+    """
+    `Branch`'s representation for the mermaid diagram.
+    """
+
+    branches: list[list[_MermaidNode]]
+    """
+    A list of branches the router chooses rom, where each branch is a list of `_MermaidNode` instances.
+    """
+
+    decision_label: str | None
+
+    # just like _Branch, these fields are also not used
+    id: str = field(default_factory=_new_id, init=False)
+    name: str = field(default="<ROUTE>", init=False)
+    description: str | None = field(default=None, init=False)
+
+    def generate(self, *edges: _Edge) -> Generator[str, None, None]:
+        label = self.decision_label or ""
+        yield f'    {self.id}{{"{label}"}}'
+
+        for edge in edges:
+            yield f'    {edge.id} -->|"{edge.type}"| {self.id}'
+
+        for i, branch in enumerate(self.branches):
+            if not branch:
+                continue
+
+            branch = list(reversed(branch))
+
+            for current, next in zip(branch, branch[1:]):
+                yield from current.generate(*next.out_edges)
+
+            start_of_choice = branch[-1]
+
+            if _ensure_generator_type(start_of_choice):
+                condition_label = f"Choice {i}"
+                yield from start_of_choice.generate(
+                    _Edge(
+                        id=self.id,
+                        type=f"{condition_label} ({start_of_choice.input_type})",
+                    )
+                )
+            else:
+                raise _UnexpectedTypeError(start_of_choice)
+
+    @property
+    def out_edges(self) -> Iterator[_Edge]:
+        for branch in self.branches:
+            if not branch:
+                continue
+            yield from branch[-1].out_edges
+
+    @property
+    def input_type(self) -> str:
+        if not self.branches:
+            return "None"
+
+        first_generator = self.branches[0][0]
+
+        if _ensure_generator_type(first_generator):
+            return first_generator.input_type
+
+        raise _UnexpectedTypeError(first_generator)
+
+
+def _ensure_generator_type(g: _MermaidGenerator) -> TypeGuard[_Step | _Branch | _Route]:
     """
     Currently only `_Step` and `_Branch` are valid types for generators in the mermaid diagram.
     But maybe in the future there will be more types, that is why I generalized almost everything
     in this file.
     """
 
-    return isinstance(g, (_Step, _Branch))
+    return isinstance(g, (_Step, _Branch, _Route))
 
 
 def mermaid(step: "Step") -> str:
@@ -203,13 +270,13 @@ def mermaid(step: "Step") -> str:
     https://mermaid.live/
     """
 
-    from pype import Branch, Step
+    from pype import Branch, Route, Step
 
     # the lines of the mermaid diagram
     lines: list[str] = []
     lines.append("flowchart TD")
 
-    def visit(n: "Step | Branch") -> Iterator[_MermaidNode]:
+    def visit(n: Step | Branch | Route) -> Iterator[_MermaidNode]:
         """
         Recursively turns a `Step` or `Branch` into their mermaid representation.
         """
@@ -230,17 +297,24 @@ def mermaid(step: "Step") -> str:
                 items.extend(collect(branch))
                 branches.append(items)
             yield _Branch(branches=branches)
+        elif isinstance(n, Route):
+            branches: list[list[_MermaidNode]] = []
+            for branch in n.choices:
+                items: list[_MermaidNode] = []
+                items.extend(collect(branch))
+                branches.append(items)
+            yield _Route(branches=branches, decision_label=n.decision_label)
         else:
             raise _UnexpectedTypeError(n)
 
-    def collect(n: "Step | Branch") -> Iterator[_MermaidNode]:
+    def collect(n: Step | Branch | Route) -> Iterator[_MermaidNode]:
         """
         Flattens the pipeline into a series of mermaid nodes.
         """
 
         if n.previous is None:
             yield from visit(n)
-        elif isinstance(n.previous, (Step, Branch)):
+        elif isinstance(n.previous, (Step, Branch, Route)):
             yield from collect(n.previous)
             yield from visit(n)
         else:
