@@ -1,12 +1,21 @@
+import asyncio
 from dataclasses import dataclass, field
-from typing import Any, Final, TypeVar
+from typing import Any, Final, Self, TypeVar
 
 from pype._types import Feeder, FirstInput, Input, Output, StepFunc
-from pype.error import PypelineError
+from pype.error import PypelineError, UnreachableCodeReachedError
 from pype.mixins import BranchableMixin, NextableMixin, RoutableMixin
 from pype.utils import get_step_func_name
 
 R = TypeVar("R")
+
+
+# TODO: use pydantic to validate invalid configuration
+# it would be safe to use, as validation occurs only at setup time
+@dataclass(frozen=True)
+class StepRetryConfig:
+    max_attempts: int = 1
+    delay_seconds: float = 0.0
 
 
 @dataclass
@@ -36,6 +45,12 @@ class Step(
     An optional description of what the step does. Will be displayed in the graph output.
     """
 
+    retry_config: StepRetryConfig | None = field(default=None, init=False)
+    """
+    Configuration for retrying the step in case of failure.
+    Only set if the `retry` method is called.
+    """
+
     _previous: "Feeder[FirstInput, Input, Any] | None" = field(default=None, init=False)
     """
     A reference to the previous step in the chain. None if this is the first step.
@@ -46,10 +61,18 @@ class Step(
         Calls the step's function with the given input and returns the output.
         """
 
-        try:
-            return await self.func(input)
-        except Exception as e:
-            raise PypelineError(step=self, original_exception=e, input=input) from e
+        retry_config = self.retry_config or StepRetryConfig()
+        for attempt in range(1, retry_config.max_attempts + 1):
+            try:
+                return await self.func(input)
+            except Exception as e:
+                if attempt == retry_config.max_attempts:
+                    raise PypelineError(step=self, original_exception=e, input=input) from e
+                else:
+                    if retry_config.delay_seconds > 0:
+                        await asyncio.sleep(retry_config.delay_seconds)
+
+        raise UnreachableCodeReachedError()
 
     async def feed(self, input: FirstInput) -> Output:
         """
@@ -61,6 +84,17 @@ class Step(
             return await self(intermediate)
         else:
             return await self(input)  # type: ignore
+
+    def retry(
+        self,
+        max_attempts: int = 3,
+        delay_seconds: float = 1.0,
+    ) -> Self:
+        self.retry_config = StepRetryConfig(
+            max_attempts=max_attempts,
+            delay_seconds=delay_seconds,
+        )
+        return self
 
 
 def step(

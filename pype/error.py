@@ -23,6 +23,15 @@ class PypelineError(Exception):
         super().__init__("\n".join(message))
 
 
+class UnreachableCodeReachedError(Exception):
+    """
+    Exception raised when the code reaches a point that should be logically unreachable.
+    """
+
+    def __init__(self) -> None:
+        super().__init__("Unreachable code reached.")
+
+
 class StepAlreadyHasNextError(Exception):
     """
     Exception raised when trying to add a next step to a step that already has one.

@@ -3,6 +3,7 @@ from typing import Awaitable
 from pytest import mark, raises
 
 from pype import step
+from pype.error import PypelineError
 
 
 async def _multiply_by_two(input: int) -> int:
@@ -90,9 +91,47 @@ async def test_routing():
 
 
 @mark.asyncio
-async def test_exception_handling():
-    from pype.error import PypelineError
+async def test_retry():
+    call_count = 0
 
+    async def flaky_step(input: int) -> int:
+        nonlocal call_count
+        call_count += 1
+        if call_count < 3:
+            raise ValueError("Simulated failure")
+        return input * 2
+
+    pipeline = step(flaky_step).retry(max_attempts=5, delay_seconds=0)
+
+    result = await pipeline.feed(5)
+    assert result == 10
+    assert call_count == 3
+
+
+@mark.asyncio
+async def test_retry_exhausted():
+    call_count = 0
+
+    async def always_failing_step(input: int) -> int:
+        nonlocal call_count
+        _ = input
+
+        call_count += 1
+        raise ValueError("Simulated failure")
+
+    pipeline = step(always_failing_step).retry(max_attempts=3, delay_seconds=0)
+
+    with raises(PypelineError) as exc_info:
+        await pipeline.feed(5)
+
+    assert call_count == 3
+    assert exc_info.value.step_name == "always_failing_step"
+    assert isinstance(exc_info.value.original_exception, ValueError)
+    assert exc_info.value.original_exception.args[0] == "Simulated failure"
+
+
+@mark.asyncio
+async def test_exception_handling():
     async def first(input: int) -> int:
         return input
 
