@@ -1,6 +1,7 @@
 from typing import TYPE_CHECKING, Any, Callable, TypeVar, overload
 
 from pype._types import Feeder, FirstInput, Input, Output
+from pype.utils import get_step_func_name
 
 if TYPE_CHECKING:
     from pype._types import StepFunc
@@ -61,9 +62,7 @@ class BranchableMixin(Feeder[FirstInput, Input, Output]):
     def branch(self, *args: "Step"):  # type: ignore
         from pype.branch import Branch
 
-        branch = Branch(steps=list(args))
-        branch._previous = self
-        return branch
+        return Branch(steps=list(args), previous=self)
 
 
 class RoutableMixin(Feeder[FirstInput, Input, Output]):
@@ -74,9 +73,11 @@ class RoutableMixin(Feeder[FirstInput, Input, Output]):
     ) -> "Route[FirstInput, Output, _T]":
         from pype.route import Route
 
-        route = Route(choices=list(choices), selector=selector)
-        route._previous = self
-        return route
+        return Route(
+            choices=list(choices),
+            selector=selector,
+            previous=self,  # type: ignore
+        )
 
 
 class NextableMixin(Feeder[FirstInput, Input, Output]):
@@ -88,8 +89,11 @@ class NextableMixin(Feeder[FirstInput, Input, Output]):
         description: str | None = None,
         name: str | None = None,
     ) -> "Step[FirstInput, Output, _R]":
-        from pype.step import step
+        from pype.step import Step
 
-        next_step = step(func, description=description, name=name)
-        next_step._previous = self
-        return next_step
+        return Step[FirstInput, Output, _R](
+            func=func,
+            name=name or get_step_func_name(func),
+            description=description,
+            previous=self,
+        )

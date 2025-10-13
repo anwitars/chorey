@@ -1,6 +1,7 @@
 import asyncio
 from dataclasses import dataclass, field
-from typing import Any, Awaitable, Callable, Final, Self, TypeVar
+from types import EllipsisType
+from typing import Any, Awaitable, Callable, Final, Generic, TypeVar
 
 from pype._types import Feeder, FirstInput, Input, Output, StepFunc
 from pype.error import PypelineError, UnreachableCodeReachedError
@@ -19,14 +20,27 @@ Must return None as it is only for side effects (e.g., logging).
 
 # TODO: use pydantic to validate invalid configuration
 # it would be safe to use, as validation occurs only at setup time
-@dataclass
-class FailureConfig:
+@dataclass(frozen=True)
+class FailureConfig(Generic[Input]):
     max_attempts: int = 1
     delay_seconds: float = 0.0
-    on_failure: OnFailureFunc | None = None
+    on_failure: OnFailureFunc[Input] | None = None
+
+    def copy_with(
+        self,
+        *,
+        max_attempts: int | None = None,
+        delay_seconds: float | None = None,
+        on_failure: OnFailureFunc[Input] | None | EllipsisType = ...,
+    ) -> "FailureConfig":
+        return FailureConfig(
+            max_attempts=max_attempts if max_attempts is not None else self.max_attempts,
+            delay_seconds=delay_seconds if delay_seconds is not None else self.delay_seconds,
+            on_failure=self.on_failure if on_failure is ... else on_failure,
+        )
 
 
-@dataclass
+@dataclass(frozen=True)
 class Step(
     RoutableMixin[FirstInput, Input, Output],
     BranchableMixin[FirstInput, Input, Output],
@@ -53,12 +67,12 @@ class Step(
     An optional description of what the step does. Will be displayed in the graph output.
     """
 
-    failure_config: FailureConfig | None = field(default=None, init=False)
+    failure_config: FailureConfig | None = field(default=None)
     """
     Configuration for handling failures in the step.
     """
 
-    _previous: "Feeder[FirstInput, Input, Any] | None" = field(default=None, init=False)
+    previous: "Feeder[FirstInput, Input, Any] | None" = field(default=None)
     """
     A reference to the previous step in the chain. None if this is the first step.
     """
@@ -93,36 +107,52 @@ class Step(
         Feeds the input through the chain of steps, starting from the first step to the current one.
         """
 
-        if self._previous is not None:
-            intermediate = await self._previous.feed(input)
+        if self.previous is not None:
+            intermediate = await self.previous.feed(input)
             return await self(intermediate)
         else:
             return await self(input)  # type: ignore
+
+    def copy_with(
+        self,
+        *,
+        previous: "Feeder[FirstInput, Input, Any] | None | EllipsisType" = ...,
+        failure_config: FailureConfig | None | EllipsisType = ...,
+    ) -> "Step[FirstInput, Input, Output]":
+        return Step(
+            func=self.func,
+            name=self.name,
+            description=self.description,
+            failure_config=self.failure_config if failure_config is ... else failure_config,
+            previous=self.previous if previous is ... else previous,
+        )
 
     def retry(
         self,
         max_attempts: int = 3,
         delay_seconds: float = 1.0,
-    ) -> Self:
-        failure_config = self.failure_config or FailureConfig()
-        failure_config.max_attempts = max_attempts
-        failure_config.delay_seconds = delay_seconds
-        self.failure_config = failure_config
-        return self
+    ) -> "Step[FirstInput, Input, Output]":
+        return self.copy_with(
+            failure_config=(self.failure_config or FailureConfig()).copy_with(
+                max_attempts=max_attempts,
+                delay_seconds=delay_seconds,
+            )
+        )
 
     def on_failure_do(
         self,
         func: OnFailureFunc,
-    ) -> Self:
+    ) -> "Step[FirstInput, Input, Output]":
         """
         Sets a callback function to be called if the step fails.
         The function takes the input that caused the failure and the exception as arguments.
         """
 
-        failure_config = self.failure_config or FailureConfig()
-        failure_config.on_failure = func
-        self.failure_config = failure_config
-        return self
+        return self.copy_with(
+            failure_config=(self.failure_config or FailureConfig()).copy_with(
+                on_failure=func,
+            )
+        )
 
 
 def step(

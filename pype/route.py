@@ -15,7 +15,7 @@ E = TypeVar("E")
 T = TypeVar("T")
 
 
-@dataclass
+@dataclass(frozen=True)
 class Route(
     NextableMixin[FirstInput, Input, Output],
     BranchableMixin[FirstInput, Input, Output],
@@ -25,7 +25,7 @@ class Route(
     choices: list["Step[Input, Any, Any]"] = field(default_factory=list)
     selector: Callable[[Input], int] = field(default=lambda _: 0)
 
-    _previous: Feeder[FirstInput, Input, Any] | None = field(default=None, init=False)
+    previous: Feeder[FirstInput, Input, Any] | None = field(default=None)
 
     async def __call__(self, input: Input) -> Output:
         index = self.selector(input)
@@ -39,8 +39,8 @@ class Route(
         self,
         input: FirstInput,
     ) -> Output:
-        if self._previous is not None:
-            intermediate = await self._previous.feed(input)
+        if self.previous is not None:
+            intermediate = await self.previous.feed(input)
             return await self(intermediate)
         else:
             return await self(input)  # type: ignore

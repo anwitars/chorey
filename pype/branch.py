@@ -1,8 +1,10 @@
 import asyncio
 from dataclasses import dataclass, field
+from types import EllipsisType
 from typing import TYPE_CHECKING, Any, Generic, TypeVar, TypeVarTuple
 
 from pype._types import Feeder, FirstInput, Input, Output, StepFunc
+from pype.utils import get_step_func_name
 
 if TYPE_CHECKING:
     from pype.step import Step
@@ -11,11 +13,11 @@ OrderedOutcomes = TypeVarTuple("OrderedOutcomes")
 R = TypeVar("R")
 
 
-@dataclass
+@dataclass(frozen=True)
 class Branch(Generic[FirstInput, Input, *OrderedOutcomes], Feeder[FirstInput, Input, tuple[*OrderedOutcomes]]):
     steps: list["Step[Input, Any, Any]"] = field(default_factory=list)
 
-    _previous: Feeder[FirstInput, Input, Any] | None = field(default=None, init=False)
+    previous: Feeder[FirstInput, Input, Any] | None = field(default=None)
 
     async def __call__(self, input: Input) -> tuple[*OrderedOutcomes]:
         results = await asyncio.gather(*(step.feed(input) for step in self.steps))
@@ -25,11 +27,22 @@ class Branch(Generic[FirstInput, Input, *OrderedOutcomes], Feeder[FirstInput, In
         self,
         input: FirstInput,
     ) -> tuple[*OrderedOutcomes]:
-        if self._previous is not None:
-            intermediate = await self._previous.feed(input)
+        if self.previous is not None:
+            intermediate = await self.previous.feed(input)
             return await self(intermediate)
         else:
             return await self(input)  # type: ignore
+
+    def copy_with(
+        self,
+        *,
+        steps: list["Step[Input, Any, Any]"] | None = None,
+        previous: Feeder[FirstInput, Input, Any] | None | EllipsisType = ...,
+    ) -> "Branch[FirstInput, Input, *OrderedOutcomes]":
+        return Branch(
+            steps=self.steps if steps is None else steps,
+            previous=self.previous if previous is ... else previous,
+        )
 
     def add(
         self,
@@ -38,11 +51,12 @@ class Branch(Generic[FirstInput, Input, *OrderedOutcomes], Feeder[FirstInput, In
         *,
         name: str | None = None,
     ) -> "Branch[FirstInput, Input, *OrderedOutcomes, Output]":
-        from pype.step import step
+        from pype.step import Step
 
-        _step = step(func, name=name)
-        self.steps.append(_step)
-        return self  # type: ignore
+        step = Step(func=func, name=name or get_step_func_name(func), previous=self)
+        return self.copy_with(
+            steps=self.steps + [step],  # type: ignore
+        )
 
     def merge(
         self,
@@ -52,8 +66,11 @@ class Branch(Generic[FirstInput, Input, *OrderedOutcomes], Feeder[FirstInput, In
         name: str | None = None,
         description: str | None = None,
     ) -> "Step[FirstInput, tuple[*OrderedOutcomes], R]":
-        from pype.step import step
+        from pype.step import Step
 
-        _step = step(func, name=name, description=description)
-        _step._previous = self  # type: ignore
-        return _step  # type: ignore
+        return Step(
+            func=func,
+            name=name or get_step_func_name(func),
+            description=description,
+            previous=self,  # type: ignore
+        )

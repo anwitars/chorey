@@ -238,13 +238,13 @@ def mermaid(step: "Step") -> str:
         Flattens the pipeline into a series of mermaid nodes.
         """
 
-        if n._previous is None:
+        if n.previous is None:
             yield from visit(n)
-        elif isinstance(n._previous, (Step, Branch)):
-            yield from collect(n._previous)
+        elif isinstance(n.previous, (Step, Branch)):
+            yield from collect(n.previous)
             yield from visit(n)
         else:
-            raise _UnexpectedTypeError(n._previous)
+            raise _UnexpectedTypeError(n.previous)
 
     items: list[_MermaidNode] = []
 
