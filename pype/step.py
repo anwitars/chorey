@@ -1,6 +1,6 @@
 import asyncio
 from dataclasses import dataclass, field
-from typing import Any, Final, Self, TypeVar
+from typing import Any, Awaitable, Callable, Final, Self, TypeVar
 
 from pype._types import Feeder, FirstInput, Input, Output, StepFunc
 from pype.error import PypelineError, UnreachableCodeReachedError
@@ -9,13 +9,21 @@ from pype.utils import get_step_func_name
 
 R = TypeVar("R")
 
+OnFailureFunc = Callable[[Input, Exception], None | Awaitable[None]]
+"""
+Callback function to be called when the step fails.
+Takes the input that caused the failure and the exception as arguments.
+Must return None as it is only for side effects (e.g., logging).
+"""
+
 
 # TODO: use pydantic to validate invalid configuration
 # it would be safe to use, as validation occurs only at setup time
-@dataclass(frozen=True)
-class StepRetryConfig:
+@dataclass
+class FailureConfig:
     max_attempts: int = 1
     delay_seconds: float = 0.0
+    on_failure: OnFailureFunc | None = None
 
 
 @dataclass
@@ -45,10 +53,9 @@ class Step(
     An optional description of what the step does. Will be displayed in the graph output.
     """
 
-    retry_config: StepRetryConfig | None = field(default=None, init=False)
+    failure_config: FailureConfig | None = field(default=None, init=False)
     """
-    Configuration for retrying the step in case of failure.
-    Only set if the `retry` method is called.
+    Configuration for handling failures in the step.
     """
 
     _previous: "Feeder[FirstInput, Input, Any] | None" = field(default=None, init=False)
@@ -61,16 +68,23 @@ class Step(
         Calls the step's function with the given input and returns the output.
         """
 
-        retry_config = self.retry_config or StepRetryConfig()
-        for attempt in range(1, retry_config.max_attempts + 1):
+        failure_config = self.failure_config or FailureConfig()
+
+        for attempt in range(1, failure_config.max_attempts + 1):
             try:
                 return await self.func(input)
             except Exception as e:
-                if attempt == retry_config.max_attempts:
+                if attempt == failure_config.max_attempts:
+                    if failure_config.on_failure is not None:
+                        if asyncio.iscoroutinefunction(failure_config.on_failure):
+                            await failure_config.on_failure(input, e)
+                        else:
+                            failure_config.on_failure(input, e)
+
                     raise PypelineError(step=self, original_exception=e, input=input) from e
                 else:
-                    if retry_config.delay_seconds > 0:
-                        await asyncio.sleep(retry_config.delay_seconds)
+                    if failure_config.delay_seconds > 0:
+                        await asyncio.sleep(failure_config.delay_seconds)
 
         raise UnreachableCodeReachedError()
 
@@ -90,10 +104,24 @@ class Step(
         max_attempts: int = 3,
         delay_seconds: float = 1.0,
     ) -> Self:
-        self.retry_config = StepRetryConfig(
-            max_attempts=max_attempts,
-            delay_seconds=delay_seconds,
-        )
+        failure_config = self.failure_config or FailureConfig()
+        failure_config.max_attempts = max_attempts
+        failure_config.delay_seconds = delay_seconds
+        self.failure_config = failure_config
+        return self
+
+    def on_failure_do(
+        self,
+        func: OnFailureFunc,
+    ) -> Self:
+        """
+        Sets a callback function to be called if the step fails.
+        The function takes the input that caused the failure and the exception as arguments.
+        """
+
+        failure_config = self.failure_config or FailureConfig()
+        failure_config.on_failure = func
+        self.failure_config = failure_config
         return self
 
 

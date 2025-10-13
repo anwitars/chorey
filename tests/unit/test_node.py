@@ -109,6 +109,33 @@ async def test_retry():
 
 
 @mark.asyncio
+async def test_on_failure():
+    async def a(input: int) -> int:
+        return input
+
+    async def b(_: int) -> int:
+        raise ValueError("b")
+
+    async def c(input: int) -> int:
+        return input
+
+    failure_exc: Exception | None = None
+
+    def on_failure(_: int, exc: Exception) -> None:
+        nonlocal failure_exc
+        failure_exc = exc
+
+    pipeline = step(a).next(b).on_failure_do(on_failure).next(c)
+
+    with raises(PypelineError):
+        await pipeline.feed(3)
+
+    assert failure_exc is not None
+    assert isinstance(failure_exc, ValueError)
+    assert failure_exc.args[0] == "b"
+
+
+@mark.asyncio
 async def test_retry_exhausted():
     call_count = 0
 
