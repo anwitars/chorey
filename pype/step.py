@@ -3,6 +3,10 @@ from dataclasses import dataclass, field
 from types import EllipsisType
 from typing import Any, Awaitable, Callable, Final, Generic, TypeVar
 
+from pydantic import BaseModel
+from pydantic import ConfigDict as ModelConfig
+from pydantic import Field
+
 from pype._types import Feeder, FirstInput, Input, Output, StepFunc
 from pype.error import PypelineError, UnreachableCodeReachedError
 from pype.mixins import BranchableMixin, NextableMixin, RoutableMixin
@@ -18,13 +22,12 @@ Must return None as it is only for side effects (e.g., logging).
 """
 
 
-# TODO: use pydantic to validate invalid configuration
-# it would be safe to use, as validation occurs only at setup time
-@dataclass(frozen=True)
-class FailureConfig(Generic[Input]):
-    max_attempts: int = 1
-    delay_seconds: float = 0.0
+class FailureConfig(BaseModel, Generic[Input]):
+    max_attempts: int = Field(default=1, ge=1)
+    delay_seconds: float = Field(default=0.0, ge=0.0)
     on_failure: OnFailureFunc[Input] | None = None
+
+    model_config = ModelConfig(frozen=True)
 
     def copy_with(
         self,
