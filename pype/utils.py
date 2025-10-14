@@ -40,7 +40,7 @@ class MissingFeatureError(Exception):
     """
 
     def __init__(self, feature: str) -> None:
-        super().__init__(f"Missing required feature for pype: {feature}")
+        super().__init__(f"Missing required feature for pype: {feature}")  # pragma: no cover
 
 
 def get_type_name_for_display(ty: type) -> str:
@@ -64,4 +64,4 @@ def get_type_name_for_display(ty: type) -> str:
     if hasattr(ty, "__name__"):
         return ty.__name__
 
-    return str(ty)
+    return str(ty)  # pragma: no cover

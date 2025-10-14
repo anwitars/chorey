@@ -31,6 +31,7 @@ build-backend = "poetry.core.masonry.api"
 [tool.poetry.group.test.dependencies]
 pytest-asyncio = "^1.2.0"
 pytest = "^8.4.2"
+pytest-cov = "^7.0.0"
 
 
 [tool.poetry.group.dev.dependencies]
@@ -38,3 +39,21 @@ black = "^25.9.0"
 
 [tool.black]
 line-length = 120
+
+[tool.pytest.ini_options]
+addopts = "--cov=pype --cov-report=term-missing"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["pype"]
+omit = [
+    "pype/main.py",
+    "pype/cli.py",
+
+    # I will test mermaid later, until then, manually testing it
+    "pype/mermaid.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 95
