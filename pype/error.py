@@ -30,23 +30,3 @@ class UnreachableCodeReachedError(Exception):
 
     def __init__(self) -> None:
         super().__init__("Unreachable code reached.")
-
-
-class StepAlreadyHasNextError(Exception):
-    """
-    Exception raised when trying to add a next step to a step that already has one.
-    """
-
-    step_name: str
-    current_next_name: str
-    next_name: str
-
-    def __init__(self, step_name: str, current_next_name: str, next_name: str) -> None:
-        super().__init__(
-            f"'{next_name}' cannot be set as next step for '{step_name}' because it already has "
-            f"'{current_next_name}' as next step."
-        )
-
-        self.step_name = step_name
-        self.current_next_name = current_next_name
-        self.next_name = next_name
