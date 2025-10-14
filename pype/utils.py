@@ -52,7 +52,8 @@ def get_type_name_for_display(ty: type) -> str:
     # in the visualization
     if get_origin(ty) is PypelineContext:
         ty, _ = get_args(ty)
-    elif args := get_args(ty):
+
+    if args := get_args(ty):
         origin = get_origin(ty)
         if origin is not None:
             arg_names = ", ".join(get_type_name_for_display(arg) for arg in args)
