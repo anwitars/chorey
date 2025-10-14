@@ -1,7 +1,8 @@
 from dataclasses import dataclass, field
-from typing import assert_type
+from typing import Any, assert_type
 
 import pytest
+from pydantic import BaseModel
 
 from pype.context import PypelineContext
 from pype.step import Step, step
@@ -28,6 +29,80 @@ class TestGetInputOutputTypeFromStep:
 
         with pytest.raises(TypeError, match="must have a return type annotation"):
             get_input_output_type_from_step(step(a))
+
+
+class TestImportPipeline:
+    @pytest.mark.asyncio
+    async def test_ok(self):
+        from pype.utils import import_pipeline
+
+        pipeline = import_pipeline("tests.assets.pipeline_to_import:pipeline")
+        assert await pipeline.feed(3) == 8
+
+    @pytest.mark.parametrize("path", ["", "no_variable", "too:many:colons"])
+    def test_invalid_path(self, path: str):
+        from pype.utils import InvalidPipelinePathError, import_pipeline
+
+        with pytest.raises(InvalidPipelinePathError, match="'module.submodule:variable_name'"):
+            import_pipeline(path)
+
+    def test_invalid_module(self):
+        from pype.utils import PipelineModuleDoesNotExistError, import_pipeline
+
+        with pytest.raises(PipelineModuleDoesNotExistError, match="'tests.invalid_assets.pipeline_to_import'"):
+            import_pipeline("tests.invalid_assets.pipeline_to_import:pipeline")
+
+    def test_invalid_variable(self):
+        from pype.utils import PipelineDoesNotExistError, import_pipeline
+
+        with pytest.raises(PipelineDoesNotExistError, match="'invalid_pipeline'"):
+            import_pipeline("tests.assets.pipeline_to_import:invalid_pipeline")
+
+    def test_invalid_var_type(self):
+        from pype.utils import import_pipeline
+
+        with pytest.raises(TypeError, match="'not_a_pipeline' is not a Step instance"):
+            import_pipeline("tests.assets.pipeline_to_import:not_a_pipeline")
+
+
+class TestParseCliInput:
+    class Person(BaseModel):
+        name: str
+        age: int
+
+    @pytest.mark.parametrize(
+        ("input_str", "expected"),
+        [
+            ("42", 42),
+            ("3.14", 3.14),
+            (1, True),
+            (0, False),
+            (None, None),
+            ("hello", "hello"),
+            ("[1, 2, 3]", [1, 2, 3]),
+            ('{"key": "value"}', {"key": "value"}),
+        ],
+    )
+    def test_ok(self, input_str: str, expected: Any):
+        from pype.utils import parse_cli_input
+
+        assert parse_cli_input(input_str, type(expected)) == expected
+
+    @pytest.mark.parametrize(
+        ("input_str", "to_type", "exc_type"),
+        [
+            (None, int, TypeError),
+            ("not a number", int, ValueError),
+            ("not a number", float, ValueError),
+            ("not json", Person, TypeError),
+            ("not json", dict, ValueError),
+        ],
+    )
+    def test_error(self, input_str: str | None, to_type: type, exc_type: type[Exception]):
+        from pype.utils import parse_cli_input
+
+        with pytest.raises(exc_type):
+            parse_cli_input(input_str, to_type)
 
 
 def test_get_type_name_for_display():
@@ -70,3 +145,33 @@ async def test_pypeline_context():
 
     assert result == 2.5
     assert_type(pipeline, Step[PypelineContext[str, Context], PypelineContext[int, Context], float])
+
+
+def test_get_first_input_mixin():
+    class FirstInputModel:
+        pass
+
+    async def a(_: FirstInputModel) -> int: ...
+    async def b(_: int) -> int: ...
+    async def c(_: int) -> int: ...
+    async def d(_: int) -> int: ...
+    async def e(_: int) -> int: ...
+    async def f(_: int) -> int: ...
+    async def g(_: int) -> int: ...
+    async def h(_: tuple[int, int]) -> int: ...
+
+    pipeline = (
+        step(a)
+        .route(
+            step(b),
+            step(c).next(d),
+            selector=lambda _: 0,
+        )
+        .branch(
+            step(e),
+            step(f).next(g),
+        )
+        .merge(h)
+    )
+
+    assert pipeline.first_input_type is FirstInputModel

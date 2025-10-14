@@ -99,3 +99,26 @@ class NextableMixin(Feeder[FirstInput, Input, Output]):
             description=description,
             previous=self,
         )
+
+
+class GetFirstInputMixin:
+    @property
+    def first_input_type(self) -> type:
+        if (previous := getattr(self, "previous", None)) is not None:
+            if (first_input_type := getattr(previous, "first_input_type", None)) is not None:
+                return first_input_type
+            else:
+                raise TypeError(
+                    f"Cannot determine first input type because previous {type(previous)} does not have it",
+                )  # pragma: no cover
+        else:
+            from pype.step import Step
+            from pype.utils import get_input_output_type_from_step
+
+            if isinstance(self, Step):
+                input_type, _ = get_input_output_type_from_step(self)
+                return input_type
+            else:
+                raise TypeError(
+                    f"Cannot determine first input type for {type(self)} without previous step",
+                )  # pragma: no cover

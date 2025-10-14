@@ -4,6 +4,7 @@ from types import EllipsisType
 from typing import TYPE_CHECKING, Any, Generic, TypeVar, TypeVarTuple
 
 from pype._types import Feeder, FirstInput, Input, StepFunc
+from pype.mixins import GetFirstInputMixin
 from pype.utils import get_step_func_name
 
 if TYPE_CHECKING:
@@ -14,7 +15,11 @@ R = TypeVar("R")
 
 
 @dataclass(frozen=True)
-class Branch(Generic[FirstInput, Input, *OrderedOutcomes], Feeder[FirstInput, Input, tuple[*OrderedOutcomes]]):
+class Branch(
+    Generic[FirstInput, Input, *OrderedOutcomes],
+    GetFirstInputMixin,
+    Feeder[FirstInput, Input, tuple[*OrderedOutcomes]],
+):
     steps: list["Step[Input, Any, Any]"] = field(default_factory=list)
 
     previous: Feeder[FirstInput, Input, Any] | None = field(default=None)

@@ -1,6 +1,8 @@
 from types import NoneType
 from typing import TYPE_CHECKING, Any, TypeVar, get_args, get_origin
 
+from pydantic import BaseModel
+
 from pype._types import StepFunc
 from pype.context import PypelineContext
 
@@ -43,14 +45,18 @@ class MissingFeatureError(Exception):
         super().__init__(f"Missing required feature for pype: {feature}")  # pragma: no cover
 
 
-def get_type_name_for_display(ty: type) -> str:
+def get_type_name_for_display(
+    ty: type,
+    *,
+    unwrap_pypeline_context: bool = True,
+) -> str:
     """
     Get a user-friendly name for a type, suitable for display in the pipeline visualization.
     """
 
     # unwrap PypelineContext's data type for display purposes, as context does not matter
     # in the visualization
-    if get_origin(ty) is PypelineContext:
+    if unwrap_pypeline_context and get_origin(ty) is PypelineContext:
         ty, _ = get_args(ty)
 
     if args := get_args(ty):
@@ -65,3 +71,77 @@ def get_type_name_for_display(ty: type) -> str:
         return ty.__name__
 
     return str(ty)  # pragma: no cover
+
+
+class _NotExisting:
+    pass
+
+
+class ImportPipelineError(Exception):
+    pass
+
+
+class InvalidPipelinePathError(ImportPipelineError):
+    def __init__(self, path: str) -> None:
+        super().__init__(f"Invalid pipeline path: '{path}'. Must be in the format 'module.submodule:variable_name'")
+
+
+class PipelineModuleDoesNotExistError(ImportPipelineError):
+    def __init__(self, module: str) -> None:
+        super().__init__(f"Could not find module to import pipeline from: '{module}'")
+
+
+class PipelineDoesNotExistError(ImportPipelineError):
+    def __init__(self, path: str) -> None:
+        super().__init__(f"Could not find pipeline variable in module: '{path}'")
+
+
+def import_pipeline(path: str) -> "Step":
+    from pype.step import Step
+
+    if not path.count(":") == 1:
+        raise InvalidPipelinePathError(path)
+
+    module_path, var_name = path.rsplit(":", 1)
+
+    try:
+        module = __import__(module_path, fromlist=[var_name])
+    except ModuleNotFoundError as e:
+        raise PipelineModuleDoesNotExistError(module_path) from e
+
+    var = getattr(module, var_name, _NotExisting)
+    if var is _NotExisting:
+        raise PipelineDoesNotExistError(var_name)
+
+    if not isinstance(var, Step):
+        raise TypeError(f"'{var_name}' is not a Step instance")
+
+    return var
+
+
+def parse_cli_input(value: str | None, to_type: type) -> Any:
+    if value is None:
+        if to_type is type(None):
+            return None
+        else:
+            to_type_name = get_type_name_for_display(to_type, unwrap_pypeline_context=False)
+            raise TypeError(f"Input of type '{to_type_name}' is required but none was provided")
+
+    if isinstance(value, to_type):
+        return value
+
+    from json import JSONDecodeError, loads
+
+    if BaseModel in to_type.__mro__:
+        try:
+            return to_type(**loads(value))
+        except JSONDecodeError:
+            raise TypeError(f"Cannot parse input into {to_type}: expected JSON object, got {type(value)}")
+
+    if to_type not in {str, int, float, bool}:
+        try:
+            value = loads(value)
+        except JSONDecodeError:
+            value = value
+
+    return to_type(value)

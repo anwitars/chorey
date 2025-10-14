@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Callable, TypeVar
 
 from pype._types import Feeder, FirstInput, Input, Output
-from pype.mixins import BranchableMixin, NextableMixin, RoutableMixin
+from pype.mixins import BranchableMixin, GetFirstInputMixin, NextableMixin, RoutableMixin
 
 if TYPE_CHECKING:
     from pype.step import Step
@@ -15,6 +15,7 @@ class Route(
     NextableMixin[FirstInput, Input, Output],
     BranchableMixin[FirstInput, Input, Output],
     RoutableMixin[FirstInput, Input, Output],
+    GetFirstInputMixin,
     Feeder[FirstInput, Input, Output],
 ):
     choices: list["Step[Input, Any, Output]"] = field(default_factory=list)

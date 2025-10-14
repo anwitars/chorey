@@ -9,7 +9,7 @@ from pydantic import Field
 
 from pype._types import Feeder, FirstInput, Input, Output, StepFunc
 from pype.error import PypelineError, UnreachableCodeReachedError
-from pype.mixins import BranchableMixin, NextableMixin, RoutableMixin
+from pype.mixins import BranchableMixin, GetFirstInputMixin, NextableMixin, RoutableMixin
 from pype.utils import get_step_func_name
 
 R = TypeVar("R")
@@ -48,6 +48,7 @@ class Step(
     RoutableMixin[FirstInput, Input, Output],
     BranchableMixin[FirstInput, Input, Output],
     NextableMixin[FirstInput, Input, Output],
+    GetFirstInputMixin,
     Feeder[FirstInput, Input, Output],
 ):
     """
