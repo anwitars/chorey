@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from types import EllipsisType
 from typing import TYPE_CHECKING, Any, Generic, TypeVar, TypeVarTuple
 
-from pype._types import Feeder, FirstInput, Input, Output, StepFunc
+from pype._types import Feeder, FirstInput, Input, StepFunc
 from pype.utils import get_step_func_name
 
 if TYPE_CHECKING:
@@ -42,20 +42,6 @@ class Branch(Generic[FirstInput, Input, *OrderedOutcomes], Feeder[FirstInput, In
         return Branch(
             steps=self.steps if steps is None else steps,
             previous=self.previous if previous is ... else previous,
-        )
-
-    def add(
-        self,
-        func: StepFunc[Input, Output],
-        /,
-        *,
-        name: str | None = None,
-    ) -> "Branch[FirstInput, Input, *OrderedOutcomes, Output]":
-        from pype.step import Step
-
-        step = Step(func=func, name=name or get_step_func_name(func), previous=self)
-        return self.copy_with(
-            steps=self.steps + [step],  # type: ignore
         )
 
     def merge(
