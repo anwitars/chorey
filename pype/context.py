@@ -57,3 +57,7 @@ class PypelineContext(Generic[T, Context]):
         """
 
         return PypelineContext(data=new_data, context=self.context)
+
+    @property
+    def parts(self) -> tuple[T, Context]:
+        return (self.data, self.context)
