@@ -17,7 +17,7 @@ class Route(
     RoutableMixin[FirstInput, Input, Output],
     Feeder[FirstInput, Input, Output],
 ):
-    choices: list["Step[Input, Any, Any]"] = field(default_factory=list)
+    choices: list["Step[Input, Any, Output]"] = field(default_factory=list)
     selector: Callable[[Input], int] = field(default=lambda _: 0)
 
     decision_label: str | None = field(default=None)
