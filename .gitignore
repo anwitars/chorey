@@ -3,6 +3,3 @@
 
 # cache
 __pycache__/
-
-# mkdocs
-docs-src/site/
