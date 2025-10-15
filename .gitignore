@@ -4,5 +4,8 @@
 # cache
 __pycache__/
 
+# mkdocs
+docs-site/
+
 # misc
 .coverage
