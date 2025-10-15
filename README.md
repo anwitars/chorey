@@ -53,7 +53,11 @@ if __name__ == "__main__":
 
 ## Documentation  📚
 
-For comprehensive guides on shared context, routing, branching, and CLI usage, please visit the Official Pype Documentation.
+For comprehensive guides on shared context, routing, branching, and CLI usage, please visit the [Official Pype Documentation](https://anwitars.github.io/pype). Currently the code documentation is not reliable, so please refer to the docs for the most accurate information.
+
+## Roadmap 🛤️
+
+This is the first iteration of **Pype**. Other than documentation, I do not have more plans yet, as I am currently collecting feedback. If you have any feature requests or ideas, - until I set up a more formal process on GitHub - please [email me](mailto:anwitarsbusiness@gmail.com?subject=pype%3A%20).
 
 ---
 
