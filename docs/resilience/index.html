@@ -9,8 +9,10 @@
       
       
       
-        <link rel="prev" href="../mermaid/">
+        <link rel="prev" href="../context/">
       
+      
+        <link rel="next" href="../mermaid/">
       
       
       <link rel="icon" href="../assets/images/favicon.png">
@@ -18,7 +20,7 @@
     
     
       
-        <title>CLI - Pype Pipeline Framework</title>
+        <title>Resilience - Pype Pipeline Framework</title>
       
     
     
@@ -70,7 +72,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#cli" class="md-skip">
+        <a href="#resilience-retries-and-failure-callbacks" class="md-skip">
           Skip to content
         </a>
       
@@ -106,7 +108,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              CLI
+              Resilience
             
           </span>
         </div>
@@ -387,7 +389,7 @@
   
   
   <span class="md-ellipsis">
-    Context - Shared State
+    PypelineContext - Shared State
     
   </span>
   
@@ -402,10 +404,32 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../resilience/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Resilience
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
@@ -416,6 +440,101 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#failure-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Failure Configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Failure Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automatic-retries-with-retry" class="md-nav__link">
+    <span class="md-ellipsis">
+      Automatic Retries with .retry()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-retrying-a-network-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example: Retrying a Network Call
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      Execution Flow
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-side-effects-on-failure-with-on_failure_do" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Side Effects on Failure with .on_failure_do()
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Side Effects on Failure with .on_failure_do()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-logging-and-alerting-on-final-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example: Logging and Alerting on Final Failure
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Error Propagation
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -448,32 +567,10 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    CLI
-    
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
         
   
   
@@ -484,128 +581,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#pype-run" class="md-nav__link">
-    <span class="md-ellipsis">
-      pype run
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="pype run">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#syntax" class="md-nav__link">
-    <span class="md-ellipsis">
-      Syntax
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#arguments-and-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      Arguments and Options
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#execution-and-type-conversion" class="md-nav__link">
-    <span class="md-ellipsis">
-      Execution and Type Conversion
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#input-examples" class="md-nav__link">
-    <span class="md-ellipsis">
-      Input Examples
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      Limitations
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#pype-mermaid" class="md-nav__link">
-    <span class="md-ellipsis">
-      pype mermaid
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="pype mermaid">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#syntax_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      Syntax
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#arguments" class="md-nav__link">
-    <span class="md-ellipsis">
-      Arguments
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#execution" class="md-nav__link">
-    <span class="md-ellipsis">
-      Execution
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -645,55 +620,37 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#pype-run" class="md-nav__link">
+  <a href="#failure-configuration" class="md-nav__link">
     <span class="md-ellipsis">
-      pype run
+      Failure Configuration
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="pype run">
+    <nav class="md-nav" aria-label="Failure Configuration">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#syntax" class="md-nav__link">
+  <a href="#automatic-retries-with-retry" class="md-nav__link">
     <span class="md-ellipsis">
-      Syntax
+      Automatic Retries with .retry()
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#arguments-and-options" class="md-nav__link">
+  <a href="#example-retrying-a-network-call" class="md-nav__link">
     <span class="md-ellipsis">
-      Arguments and Options
+      Example: Retrying a Network Call
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#execution-and-type-conversion" class="md-nav__link">
+  <a href="#execution-flow" class="md-nav__link">
     <span class="md-ellipsis">
-      Execution and Type Conversion
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#input-examples" class="md-nav__link">
-    <span class="md-ellipsis">
-      Input Examples
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      Limitations
+      Execution Flow
     </span>
   </a>
   
@@ -705,37 +662,19 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pype-mermaid" class="md-nav__link">
+  <a href="#2-side-effects-on-failure-with-on_failure_do" class="md-nav__link">
     <span class="md-ellipsis">
-      pype mermaid
+      2. Side Effects on Failure with .on_failure_do()
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="pype mermaid">
+    <nav class="md-nav" aria-label="2. Side Effects on Failure with .on_failure_do()">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#syntax_1" class="md-nav__link">
+  <a href="#example-logging-and-alerting-on-final-failure" class="md-nav__link">
     <span class="md-ellipsis">
-      Syntax
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#arguments" class="md-nav__link">
-    <span class="md-ellipsis">
-      Arguments
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#execution" class="md-nav__link">
-    <span class="md-ellipsis">
-      Execution
+      Example: Logging and Alerting on Final Failure
     </span>
   </a>
   
@@ -743,6 +682,15 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Error Propagation
+    </span>
+  </a>
   
 </li>
       
@@ -762,114 +710,82 @@
 
 
 
-<h1 id="cli">CLI</h1>
-<p>The Pype CLI provides a simple interface to execute any defined pipeline directly from the command line, enabling quick testing and operational use. The CLI uses <code>typer</code> for command definition and is executed via the <code>pype</code> command.</p>
-<h2 id="pype-run"><code>pype run</code></h2>
-<p>Executes a specified pipeline with a provided input value.</p>
-<h3 id="syntax">Syntax</h3>
-<pre><code class="language-bash">pype run &lt;pipeline_path&gt; --input &lt;input_value&gt;
-</code></pre>
-<h3 id="arguments-and-options">Arguments and Options</h3>
+<h1 id="resilience-retries-and-failure-callbacks">Resilience: Retries and Failure Callbacks</h1>
+<p>Pype allows you to configure individual steps to be resilient to transient errors by automatically retrying failed operations and executing custom side-effect functions on final failure. This resilience logic is defined on a per-step basis.</p>
+<h2 id="failure-configuration">Failure Configuration</h2>
+<p>The core of Pype's resilience is configured using two fluent methods on any <code>Step</code>:</p>
+<h3 id="automatic-retries-with-retry">Automatic Retries with <code>.retry()</code></h3>
+<p>The .retry() method configures the step to automatically attempt re-execution upon an exception. This is ideal for handling transient errors like network timeouts or temporary database unavailability.</p>
 <table>
 <thead>
 <tr>
-<th>Component</th>
+<th>Parameter</th>
 <th>Type</th>
+<th>Default</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>&lt;pipeline_path&gt;</code></td>
-<td><code>str</code></td>
-<td>The Python import path to the pipeline object (e.g., <code>my_module.submodule:pipeline</code>).</td>
-</tr>
-<tr>
-<td><code>--input</code>, <code>-i</code></td>
-<td><code>str</code></td>
-<td>The input value to feed to the pipeline's first step. This value is automatically converted to the expected input type.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="execution-and-type-conversion">Execution and Type Conversion</h3>
-<ol>
-<li><strong>Import</strong>: The Python object specified by <code>&lt;pipeline_path&gt;</code> is imported and verified as a valid <code>Step</code>.</li>
-<li><strong>Type Inspection</strong>: The framework inspects the pipeline to determine the <strong>required input type</strong> for its very first step (<em>FirstInputType</em>).</li>
-<li><strong>Input Parsing</strong>: The value provided via <code>--input</code> (which is always a string) is passed to the internal <code>parse_cli_input</code> utility. This utility attempts to convert the string into the required <em>FirstInputType</em>.</li>
-<li><strong>Primitives</strong>: Simple types like <code>str</code>, <code>int</code>, or <code>bool</code> are handled directly.</li>
-<li><strong>Complex Types</strong>: For <code>dataclass</code>, Pydantic models, or complex nested types, the input string is treated as a <strong>JSON payload</strong>. (Note: If you need custom parsing logic, consider using Pydantic models for your first step's input.)</li>
-<li><strong>Execution</strong>: The pipeline is executed asynchronously using <code>asyncio.run()</code>.</li>
-<li><strong>Output</strong>: The final result of the pipeline is printed to standard output.</li>
-</ol>
-<h3 id="input-examples">Input Examples</h3>
-<table>
-<thead>
-<tr>
-<th>First Step Input Type</th>
-<th>CLI Input</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
+<td><code>max_attempts</code></td>
 <td><code>int</code></td>
-<td><code>42</code></td>
-<td>Direct integer input.</td>
+<td><code>3</code></td>
+<td>The maximum number of times the step will be executed (including the initial attempt). Must be ≥ 1.</td>
 </tr>
 <tr>
-<td><code>str</code></td>
-<td><code>"Hello, World!"</code></td>
-<td>Direct string input.</td>
-</tr>
-<tr>
-<td><code>bool</code></td>
-<td><code>0</code> or <code>1</code></td>
-<td>Boolean input (0 for <code>False</code>, 1 for <code>True</code>).</td>
-</tr>
-<tr>
-<td><code>dict</code></td>
-<td><code>'{"key": "value", "number": 123}'</code></td>
-<td>Must be valid JSON string.</td>
-</tr>
-<tr>
-<td>Pydantic model</td>
-<td><code>'{"name": "Alice", "age": 30}'</code></td>
-<td>JSON string matching the model schema.</td>
+<td><code>delay_seconds</code></td>
+<td><code>float</code></td>
+<td><code>1.0</code></td>
+<td>The time (in seconds) to wait between retry attempts. Must be ≥ 0.0.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="limitations">Limitations</h3>
-<ul>
-<li><code>PypelineContext</code> <a href="../context/#cli-limitation">cannot be used as of now</a>.</li>
-</ul>
-<h2 id="pype-mermaid"><code>pype mermaid</code></h2>
-<p>Generates and prints the Mermaid diagram representation of a specified pipeline.</p>
-<h3 id="syntax_1">Syntax</h3>
-<pre><code class="language-bash">pype visualize &lt;pipeline_path&gt;
-</code></pre>
-<h3 id="arguments">Arguments</h3>
-<table>
-<thead>
-<tr>
-<th>Component</th>
-<th>Type</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>&lt;pipeline_path&gt;</code></td>
-<td><code>str</code></td>
-<td>The Python import path to the pipeline object (e.g., <code>my_module.submodule:pipeline</code>).</td>
-</tr>
-</tbody>
-</table>
-<h3 id="execution">Execution</h3>
+<h3 id="example-retrying-a-network-call">Example: Retrying a Network Call</h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">fetch_api_data</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="o">...</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="c1"># this step might raise a network exception</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="c1"># ...</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">pass</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">step</span><span class="p">(</span><span class="n">fetch_api_data</span><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="c1"># retry up to 5 times, waiting 2 seconds between each attempt</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="o">.</span><span class="n">retry</span><span class="p">(</span><span class="n">max_attempts</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">delay_seconds</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span> 
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="o">.</span><span class="n">next</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="execution-flow">Execution Flow</h3>
+<p>The <code>Step.__call__</code> method runs in a loop. If an exception is caught, it checks if <code>max_attempts</code> has been reached. If not, it waits for <code>delay_seconds</code> and repeats the function call.</p>
+<h2 id="2-side-effects-on-failure-with-on_failure_do">2. Side Effects on Failure with <code>.on_failure_do()</code></h2>
+<p>The <code>.on_failure_do()</code> method allows you to register a function to be executed only when the step fails <em>after</em> all retry attempts have been exhausted. This is designed for side effects like custom logging, sending alerts, or pushing the failed input to a dead-letter queue (DLQ).</p>
+<p>The provided callback function, defined by the OnFailureFunc type, must accept the following two arguments:</p>
 <ol>
-<li><strong>Import</strong>: The Python object specified by <code>&lt;pipeline_path&gt;</code> is imported and verified as a valid <code>Step</code>.</li>
-<li><strong>Diagram Generation</strong>: The framework generates the Mermaid diagram representation of the pipeline using the <code>mermaid()</code> method.</li>
-<li><strong>Output</strong>: The Mermaid diagram is printed to standard output.</li>
+<li><code>input</code>: The data input that caused the final failure.</li>
+<li><code>exception</code>: The specific <code>Exception</code> that terminated the step.</li>
 </ol>
+<p>The callback function can be either <strong>synchronous or asynchronous</strong> but must <strong>not return a value</strong> (its return type is <code>None | Awaitable[None]</code>).</p>
+<h3 id="example-logging-and-alerting-on-final-failure">Example: Logging and Alerting on Final Failure</h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">log_failure_alert</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="ne">Exception</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;FATAL: Step failed after all retries for input: </span><span class="si">{</span><span class="nb">input</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Exception: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="c1"># logic to send an alert or write to a database</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process_data</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="c1"># ... logic that is expected to fail sometimes</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">pass</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">step</span><span class="p">(</span><span class="n">process_data</span><span class="p">)</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="c1"># 1. configure for retries</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="o">.</span><span class="n">retry</span><span class="p">(</span><span class="n">max_attempts</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span> 
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="c1"># 2. add the callback for final failure (type checked to the step input type)</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="o">.</span><span class="n">on_failure_do</span><span class="p">(</span><span class="n">log_failure_alert</span><span class="p">)</span> 
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="o">.</span><span class="n">next</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="error-propagation">Error Propagation</h2>
+<p>If a step fails—either on the first attempt without <code>.retry()</code> configured, or after the final configured attempt—the original exception is wrapped in a <code>PypelineError</code> and raised up the execution chain.</p>
+<p>The <code>PypelineError</code> provides context about which step failed and what input caused the failure, making debugging easier.</p>
+<p><strong>Note</strong>: The <code>.on_failure_do()</code> callback is guaranteed to execute <strong>before</strong> the final <code>PypelineError</code> is raised.</p>
 
 
 

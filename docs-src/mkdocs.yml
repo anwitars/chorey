@@ -1,5 +1,5 @@
 site_name: Pype Pipeline Framework
-site_dir: site
+site_dir: ../docs
 
 nav:
   - Home: index.md

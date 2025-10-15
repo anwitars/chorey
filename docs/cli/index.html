@@ -9,10 +9,8 @@
       
       
       
-        <link rel="prev" href="../data_flow/">
+        <link rel="prev" href="../mermaid/">
       
-      
-        <link rel="next" href="../route/">
       
       
       <link rel="icon" href="../assets/images/favicon.png">
@@ -20,7 +18,7 @@
     
     
       
-        <title>Branching - Concurrent Execution - Pype Pipeline Framework</title>
+        <title>CLI - Pype Pipeline Framework</title>
       
     
     
@@ -72,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#control-flow-parallel-execution-with-branch" class="md-skip">
+        <a href="#cli" class="md-skip">
           Skip to content
         </a>
       
@@ -108,7 +106,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Branching - Concurrent Execution
+              CLI
             
           </span>
         </div>
@@ -335,32 +333,10 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    Branching - Concurrent Execution
-    
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../branch/" class="md-nav__link">
         
   
   
@@ -371,62 +347,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#parallel-execution-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      Parallel Execution Example
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#merging-branch-outputs-with-merge" class="md-nav__link">
-    <span class="md-ellipsis">
-      Merging Branch Outputs with .merge()
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#type-safety-and-the-merge-signature" class="md-nav__link">
-    <span class="md-ellipsis">
-      Type Safety and the Merge Signature
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#when-to-use-branch" class="md-nav__link">
-    <span class="md-ellipsis">
-      When To Use .branch()
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -467,7 +387,7 @@
   
   
   <span class="md-ellipsis">
-    Context - Shared State
+    PypelineContext - Shared State
     
   </span>
   
@@ -528,10 +448,32 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../cli/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    CLI
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
@@ -542,6 +484,128 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pype-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      pype run
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="pype run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      Syntax
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arguments-and-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      Arguments and Options
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-and-type-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Execution and Type Conversion
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#input-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      Input Examples
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limitations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pype-mermaid" class="md-nav__link">
+    <span class="md-ellipsis">
+      pype mermaid
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="pype mermaid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntax_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Syntax
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      Arguments
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      Execution
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -581,38 +645,104 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#parallel-execution-example" class="md-nav__link">
+  <a href="#pype-run" class="md-nav__link">
     <span class="md-ellipsis">
-      Parallel Execution Example
+      pype run
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="pype run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      Syntax
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#merging-branch-outputs-with-merge" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#arguments-and-options" class="md-nav__link">
     <span class="md-ellipsis">
-      Merging Branch Outputs with .merge()
+      Arguments and Options
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#type-safety-and-the-merge-signature" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#execution-and-type-conversion" class="md-nav__link">
     <span class="md-ellipsis">
-      Type Safety and the Merge Signature
+      Execution and Type Conversion
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#when-to-use-branch" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#input-examples" class="md-nav__link">
     <span class="md-ellipsis">
-      When To Use .branch()
+      Input Examples
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limitations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pype-mermaid" class="md-nav__link">
+    <span class="md-ellipsis">
+      pype mermaid
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="pype mermaid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntax_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Syntax
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      Arguments
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      Execution
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -632,120 +762,113 @@
 
 
 
-<h1 id="control-flow-parallel-execution-with-branch">Control Flow: Parallel Execution with <code>.branch()</code></h1>
-<p>While the <code>.next()</code> method enforces sequential execution, the <code>.branch()</code> method allows you to execute multiple steps <strong>concurrently</strong> from the same input, providing a powerful mechanism for parallelism.</p>
-<p>A <code>Branch</code> is a special <code>Feeder</code> that takes the output of the preceding step and feeds it simultaneously to a collection of independent steps. It then collects all their individual outputs and returns them as a single, <strong>ordered</strong> tuple.</p>
-<h2 id="parallel-execution-example">Parallel Execution Example</h2>
-<pre><code class="language-python">from pype import step
-from dataclasses import dataclass
-
-
-@dataclass
-class Client:
-    host: str
-    port: int
-
-
-@dataclass
-class Request:
-    short_url_id: str
-    client: Client
-    headers: dict[str, str]
-
-
-@dataclass
-class ClickEvent:
-    short_url_id: str
-    ip_address: str
-    user_agent: str
-    referer: str | None
-
-
-@dataclass
-class GeoInfo:
-    country: str
-    city: str
-
-
-@dataclass
-class ProcessedClickEvent:
-    click_event: ClickEvent
-    geo_info: GeoInfo
-    is_bot: bool
-
-
-async def clean_data(request: Request) -&gt; ClickEvent:
-    return ClickEvent(
-        short_url_id=request.short_url_id,
-        ip_address=request.client.host,
-        user_agent=request.headers.get(&quot;User-Agent&quot;, &quot;&quot;),
-        referer=request.headers.get(&quot;Referer&quot;),
-    )
-
-
-# we need to further pass click_event to combine_results, so we use tuple
-# but you can also use a nicer way to do this
-async def fetch_geo_info(click_event: ClickEvent) -&gt; tuple[GeoInfo, ClickEvent]:
-    # Simulate an async call to a geo IP service
-    await asyncio.sleep(0.5)
-    return GeoInfo(country=&quot;HU&quot;, city=&quot;Szeged&quot;), click_event
-
-
-async def fetch_bot_score(click_event: ClickEvent) -&gt; int:
-    import random
-
-    # Simulate an async call to a bot detection service
-    await asyncio.sleep(0.2)
-
-    return random.randint(0, 100)
-
-
-async def identify_bot(bot_score: int) -&gt; bool:
-    return bot_score &gt; 50
-
-
-async def combine_results(input: tuple[tuple[GeoInfo, ClickEvent], bool]) -&gt; ProcessedClickEvent:
-    geo_pack, is_bot = input
-    geo_info, click_event = geo_pack
-
-    return ProcessedClickEvent(
-        click_event=click_event,
-        geo_info=geo_info,
-        is_bot=is_bot,
-    )
-
-pipeline = (
-    step(clean_data)
-    .branch(
-        step(fetch_geo_info),
-        step(fetch_bot_score).next(identify_bot),
-    )
-    .merge(combine_results)
-)
-</code></pre>
-<h2 id="merging-branch-outputs-with-merge">Merging Branch Outputs with <code>.merge()</code></h2>
-<p>The <code>.branch()</code> method produces a <code>Branch</code> object, which is responsible for parallel execution. Since a pipeline must continue sequentially, you must use <code>.merge()</code> to consume the tuple output of the <code>Branch</code> and convert it back into a standard, single-output Step.</p>
-<p>The function provided to .merge():</p>
+<h1 id="cli">CLI</h1>
+<p>The Pype CLI provides a simple interface to execute any defined pipeline directly from the command line, enabling quick testing and operational use. The CLI uses <code>typer</code> for command definition and is executed via the <code>pype</code> command.</p>
+<h2 id="pype-run"><code>pype run</code></h2>
+<p>Executes a specified pipeline with a provided input value.</p>
+<h3 id="syntax">Syntax</h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pype<span class="w"> </span>run<span class="w"> </span>&lt;pipeline_path&gt;<span class="w"> </span>--input<span class="w"> </span>&lt;input_value&gt;
+</span></code></pre></div>
+<h3 id="arguments-and-options">Arguments and Options</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;pipeline_path&gt;</code></td>
+<td><code>str</code></td>
+<td>The Python import path to the pipeline object (e.g., <code>my_module.submodule:pipeline</code>).</td>
+</tr>
+<tr>
+<td><code>--input</code>, <code>-i</code></td>
+<td><code>str</code></td>
+<td>The input value to feed to the pipeline's first step. This value is automatically converted to the expected input type.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="execution-and-type-conversion">Execution and Type Conversion</h3>
 <ol>
-<li>Must accept the <strong>entire output tuple</strong> of the branch as its single input argument.</li>
-<li>Performs the final consolidation or aggregation of the parallel results.</li>
-<li>Determines the output type for the next sequential step in the pipeline.</li>
+<li><strong>Import</strong>: The Python object specified by <code>&lt;pipeline_path&gt;</code> is imported and verified as a valid <code>Step</code>.</li>
+<li><strong>Type Inspection</strong>: The framework inspects the pipeline to determine the <strong>required input type</strong> for its very first step (<em>FirstInputType</em>).</li>
+<li><strong>Input Parsing</strong>: The value provided via <code>--input</code> (which is always a string) is passed to the internal <code>parse_cli_input</code> utility. This utility attempts to convert the string into the required <em>FirstInputType</em>.</li>
+<li><strong>Primitives</strong>: Simple types like <code>str</code>, <code>int</code>, or <code>bool</code> are handled directly.</li>
+<li><strong>Complex Types</strong>: For <code>dataclass</code>, Pydantic models, or complex nested types, the input string is treated as a <strong>JSON payload</strong>. (Note: If you need custom parsing logic, consider using Pydantic models for your first step's input.)</li>
+<li><strong>Execution</strong>: The pipeline is executed asynchronously using <code>asyncio.run()</code>.</li>
+<li><strong>Output</strong>: The final result of the pipeline is printed to standard output.</li>
 </ol>
-<p>In the example above, <code>combine_results</code> is the merge step, taking the complex nested tuple <code>tuple[tuple[GeoInfo, ClickEvent], bool]</code> and transforming it into the single <code>ProcessedClickEvent</code> object, allowing the pipeline to continue or terminate.</p>
-<h2 id="type-safety-and-the-merge-signature">Type Safety and the Merge Signature</h2>
-<p>The Branch guarantees the <strong>type and order</strong> of its output tuple, which dictates the strict input type for the subsequent <code>.merge()</code> step.</p>
-<p>In this example:</p>
+<h3 id="input-examples">Input Examples</h3>
+<table>
+<thead>
+<tr>
+<th>First Step Input Type</th>
+<th>CLI Input</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td><code>42</code></td>
+<td>Direct integer input.</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td><code>"Hello, World!"</code></td>
+<td>Direct string input.</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>0</code> or <code>1</code></td>
+<td>Boolean input (0 for <code>False</code>, 1 for <code>True</code>).</td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td><code>'{"key": "value", "number": 123}'</code></td>
+<td>Must be valid JSON string.</td>
+</tr>
+<tr>
+<td>Pydantic model</td>
+<td><code>'{"name": "Alice", "age": 30}'</code></td>
+<td>JSON string matching the model schema.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="limitations">Limitations</h3>
+<ul>
+<li><code>PypelineContext</code> <a href="../context/#cli-limitation">cannot be used as of now</a>.</li>
+</ul>
+<h2 id="pype-mermaid"><code>pype mermaid</code></h2>
+<p>Generates and prints the Mermaid diagram representation of a specified pipeline.</p>
+<h3 id="syntax_1">Syntax</h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pype<span class="w"> </span>visualize<span class="w"> </span>&lt;pipeline_path&gt;
+</span></code></pre></div>
+<h3 id="arguments">Arguments</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;pipeline_path&gt;</code></td>
+<td><code>str</code></td>
+<td>The Python import path to the pipeline object (e.g., <code>my_module.submodule:pipeline</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="execution">Execution</h3>
 <ol>
-<li><strong>Branch 1 Output Type</strong>: <code>tuple[GeoInfo, ClickEvent]</code></li>
-<li><strong>Branch 2 Output Type</strong>: <code>bool</code> (from <code>identify_bot</code>)</li>
-</ol>
-<p>Therefore, the entire <code>Branch</code> output is strictly <code>tuple[tuple[GeoInfo, ClickEvent], bool]</code>, and the type checker ensures that the <code>combine_results</code> function accepts exactly this signature. This ensures that any change in the branch structure is immediately flagged by the type checker.</p>
-<h2 id="when-to-use-branch">When To Use <code>.branch()</code></h2>
-<p>Use <code>.branch()</code> when:</p>
-<ol>
-<li><strong>Inputs are Identical</strong>: All parallel tasks require the exact same input data (the output of the preceding step).</li>
-<li><strong>Tasks are Independent</strong>: The execution of one task does not depend on the result of any other task within the branch.</li>
-<li><strong>Performance is Critical</strong>: You have multiple I/O-bound tasks that can benefit from running concurrently.</li>
+<li><strong>Import</strong>: The Python object specified by <code>&lt;pipeline_path&gt;</code> is imported and verified as a valid <code>Step</code>.</li>
+<li><strong>Diagram Generation</strong>: The framework generates the Mermaid diagram representation of the pipeline using the <code>mermaid()</code> method.</li>
+<li><strong>Output</strong>: The Mermaid diagram is printed to standard output.</li>
 </ol>
 
 

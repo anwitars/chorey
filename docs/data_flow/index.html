@@ -9,10 +9,10 @@
       
       
       
-        <link rel="prev" href="../route/">
+        <link rel="prev" href="../core_concepts/">
       
       
-        <link rel="next" href="../resilience/">
+        <link rel="next" href="../branch/">
       
       
       <link rel="icon" href="../assets/images/favicon.png">
@@ -20,7 +20,7 @@
     
     
       
-        <title>Context - Shared State - Pype Pipeline Framework</title>
+        <title>Data Flow - Pype Pipeline Framework</title>
       
     
     
@@ -72,7 +72,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#pypelinecontext-a-datastructure-for-managing-pipeline-state" class="md-skip">
+        <a href="#data-flow-in-pype-single-input-single-output" class="md-skip">
           Skip to content
         </a>
       
@@ -108,7 +108,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Context - Shared State
+              Data Flow
             
           </span>
         </div>
@@ -312,10 +312,32 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../data_flow/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Data Flow
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
@@ -326,6 +348,80 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-step-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Step Contract
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-single-inputoutput" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why Single Input/Output?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-considered-a-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      What is Considered a Pipeline?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-pipeline-fluent-chaining-and-type-introspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Building a Pipeline: Fluent Chaining and Type Introspection
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#understanding-the-pipeline-type-signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      Understanding the Pipeline Type Signature
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-when-you-call-feed" class="md-nav__link">
+    <span class="md-ellipsis">
+      What Happens When You Call .feed()?
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -381,89 +477,20 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    Context - Shared State
-    
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../context/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Context - Shared State
+    PypelineContext - Shared State
     
   </span>
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#structure-of-pypelinecontext" class="md-nav__link">
-    <span class="md-ellipsis">
-      Structure of PypelineContext
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#using-pypelinecontext" class="md-nav__link">
-    <span class="md-ellipsis">
-      Using PypelineContext
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cli-limitation" class="md-nav__link">
-    <span class="md-ellipsis">
-      CLI Limitation
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -572,27 +599,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#structure-of-pypelinecontext" class="md-nav__link">
+  <a href="#the-step-contract" class="md-nav__link">
     <span class="md-ellipsis">
-      Structure of PypelineContext
+      The Step Contract
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#using-pypelinecontext" class="md-nav__link">
+  <a href="#why-single-inputoutput" class="md-nav__link">
     <span class="md-ellipsis">
-      Using PypelineContext
+      Why Single Input/Output?
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#cli-limitation" class="md-nav__link">
+  <a href="#what-is-considered-a-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
-      CLI Limitation
+      What is Considered a Pipeline?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-pipeline-fluent-chaining-and-type-introspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Building a Pipeline: Fluent Chaining and Type Introspection
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#understanding-the-pipeline-type-signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      Understanding the Pipeline Type Signature
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-when-you-call-feed" class="md-nav__link">
+    <span class="md-ellipsis">
+      What Happens When You Call .feed()?
     </span>
   </a>
   
@@ -614,119 +668,55 @@
 
 
 
-<h1 id="pypelinecontext-a-datastructure-for-managing-pipeline-state">PypelineContext: A Datastructure for Managing Pipeline State</h1>
-<p>In a complex pipeline, you may need to share state or context between various steps (e.g. configuration, database session, etc.). Pype provides a built-in way to manage this shared state using the <code>PypelineContext</code> class.</p>
-<h2 id="structure-of-pypelinecontext">Structure of <code>PypelineContext</code></h2>
-<p><code>PypelineContext[T, Context]</code> is a basic generic dataclass:</p>
-<pre><code class="language-python">@dataclass
-class PypelineContext(Generic[T, Context]):
-    data: T
-    context: Context
-
-    def with_data(self, new_data: R) -&gt; &quot;PypelineContext[R, Context]&quot;:
-        return PypelineContext(data=new_data, context=self.context)
-
-    @property
-    def parts(self) -&gt; tuple[T, Context]:
-        return (self.data, self.context)
-</code></pre>
-<p>Due to how simple it is, one might think that it is not worth using or they can just implement something similar on their own. However, <code>PypelineContext</code> is tightly integrated with Pype's type system and pipeline mechanics, making it a powerful tool for managing shared state in a type-safe manner. And when visualizing a pipeline that uses <code>PypelineContext</code>, the context type is not shown in the diagram, keeping it clean and focused on the main data flow.</p>
-<h2 id="using-pypelinecontext">Using <code>PypelineContext</code></h2>
-<p>Let's look at the previous example from routing:</p>
-<pre><code class="language-python">from dataclasses import dataclass
-from typing import TypeVar
-
-from pype import PypelineContext, step
-
-
-@dataclass(frozen=True)
-class Context:
-    force_full_analysis: bool
-    db_session: str  # Placeholder for an actual DB session object
-
-
-@dataclass
-class Document:
-    id: int
-    content: str
-
-
-@dataclass
-class Summary:
-    document_id: int
-    summary_text: str
-
-
-@dataclass
-class FullAnalysis:
-    document_id: int
-    word_count: int
-    sentiment: str
-
-
-# helper types to make the signatures cleaner
-T = TypeVar(&quot;T&quot;)
-Input = PypelineContext[T, Context]
-Output = Input
-
-
-async def fetch_document(input: Input[int]) -&gt; Output[Document]:
-    # unpack the PypelineContext to work with its parts
-    doc_id, ctx = input.parts
-
-    # simulate fetching a document from a database or API
-
-    # use .with_data() to keep the context while changing the data
-    return input.with_data(Document(id=doc_id, content=&quot;This is a sample document content.&quot;))
-
-
-async def summarize_document(input: Input[Document]) -&gt; Output[Summary]:
-    # unpack the PypelineContext to work with its parts
-    doc, ctx = input.parts
-
-    # simulate summarizing the document
-
-    return input.with_data(Summary(document_id=doc.id, summary_text=&quot;This is a summary.&quot;))
-
-
-async def analyze_document(input: Input[Document]) -&gt; Output[FullAnalysis]:
-    doc, ctx = input.parts
-
-    # simulate performing a full analysis of the document
-
-    return input.with_data(FullAnalysis(document_id=doc.id, word_count=len(doc.content.split()), sentiment=&quot;Positive&quot;))
-
-
-async def store_processing_result(input: Input[Summary] | Input[FullAnalysis]) -&gt; None:
-    result, ctx = input.parts
-
-    # simulate storing the result
-    print(f&quot;Storing result: {result}&quot;)
-    print(f&quot;Type of result: {type(result)}&quot;)
-
-
-def selector(input: Input[Document]) -&gt; int:
-    doc, ctx = input.parts
-
-    if ctx.force_full_analysis:
-        return 1  # force full analysis if the context says so
-
-    # same as before
-    return 0 if len(doc.content) &lt; 50 else 1
-
-
-pipeline = (
-    step(fetch_document)
-    .route(step(summarize_document), step(analyze_document), selector=selector, decision_label=&quot;Document Length Check&quot;)
-    .next(store_processing_result)
-)
-</code></pre>
-<p>In this example, we define a <code>Context</code> dataclass that holds shared state for the pipeline. Each step now accepts and returns a <code>PypelineContext</code>, which wraps both the step's main data and the shared context.</p>
-<p>When implementing each step, you can unpack the <code>PypelineContext</code> to access both the main data and the context. After processing, use the <code>.with_data()</code> method to create a new <code>PypelineContext</code> with updated data while preserving the context.</p>
-<p>This approach ensures that all steps in the pipeline have access to the shared context, allowing for more flexible and powerful data processing workflows.</p>
-<h2 id="cli-limitation">CLI Limitation</h2>
-<p>Since the <code>context</code> component often holds un-serializable runtime objects (like database connections), the generic command-line interface cannot safely construct it.</p>
-<p>For complex, production-ready pipelines, you must <strong>create a dedicated Python entry point</strong> that manages the context lifecycle and explicitly injects it via Python code.</p>
+<h1 id="data-flow-in-pype-single-input-single-output">Data Flow in Pype: Single Input, Single Output</h1>
+<p>The core philosophy behind Pype's data flow is simplicity and predictability, achieved through the <strong>single-input/single-output</strong> design paradigm for every individual <code>Step</code>.</p>
+<h2 id="the-step-contract">The Step Contract</h2>
+<p>Every function wrapped in a <code>Step</code> must adhere to a strict contract:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">StepFunc</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">InputType</span><span class="p">],</span> <span class="n">Awaitable</span><span class="p">[</span><span class="n">OutputType</span><span class="p">]]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># example</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">example_step</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span></code></pre></div>
+<p>This means data mutation is explicit: a step receives exactly one type of data and produces exactly one type of data.</p>
+<h2 id="why-single-inputoutput">Why Single Input/Output?</h2>
+<p>I chose this for very simple reasons:
+1. <strong>Clarity</strong>: Each step's purpose is clear and unambiguous. You know exactly what to expect in and out.
+2. <strong>Strict Type Safety</strong>: This design allows type checkers to enforce that <code>Step A</code>'s output type matches <code>Step B</code>'s input type, catching mismatches at development time.
+3. <strong>Visualization</strong>: It simplifies the generation of visual representations of the pipeline, making it easier to understand complex flows.</p>
+<h2 id="what-is-considered-a-pipeline">What is Considered a Pipeline?</h2>
+<p>A pipeline is the last <code>Feeder</code> object (<code>Step</code>, <code>Branch</code> and others) of a chain of <code>Feeder</code>s. It can be executed from the first step to the last step by calling <code>.feed()</code> on it.</p>
+<h2 id="building-a-pipeline-fluent-chaining-and-type-introspection">Building a Pipeline: Fluent Chaining and Type Introspection</h2>
+<p>I wanted to keep things simple, so I designed the pipeline to be built using a fluent interface with methods like <code>.next()</code>, <code>.branch()</code>, and <code>.route()</code>.</p>
+<p>Here's how you can build a simple pipeline:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pype</span><span class="w"> </span><span class="kn">import</span> <span class="n">step</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">a</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">b</span><span class="p">(</span><span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">return</span> <span class="n">length</span> <span class="o">/</span> <span class="mf">2.0</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">half_length</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Half length is </span><span class="si">{</span><span class="n">half_length</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">step</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">next</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">next</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+</span></code></pre></div>
+<p>It is that simple. By looking at exactly one line, you can understand the entire flow of data through the pipeline. In this case, <code>step(c)</code> is the pipeline (as it is the last <code>Feeder</code> of the chain), and calling <code>pipeline.feed("Hello, World!")</code> will execute steps <code>a</code>, <code>b</code>, and <code>c</code> in order.</p>
+<h2 id="understanding-the-pipeline-type-signature">Understanding the Pipeline Type Signature</h2>
+<p>When you define a pipeline, the resulting <code>Step</code> object carries three generic type arguments that provide end-to-end information about the entire chain.</p>
+<p>The type of <code>pipeline</code> is inspected as:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">(</span><span class="n">variable</span><span class="p">)</span> <span class="n">pipeline</span><span class="p">:</span> <span class="n">Step</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+</span></code></pre></div>
+<p>In order, these generics tell you:</p>
+<ol>
+<li><strong>The First Input Type (e.g., <code>str</code>)</strong>: This is the required input type for the very first step in the entire chain (<code>step(a)</code>). This is the type you must provide to the <code>.feed()</code> method to start the pipeline</li>
+<li><strong>The Last Input Type (e.g., <code>float</code>)</strong>: This represents the input type of the current step (<code>c</code>). It is primarily used internally by the framework to ensure the next <code>.next()</code> call has the correct input type. You can generally ignore it.</li>
+<li><strong>The Final Output Type (e.g., <code>str</code>)</strong>: This is the output type of the current step, and therefore the final return type when you call the entire pipeline (<code>pipeline.feed(...)</code>).</li>
+</ol>
+<p>This means you can always know <strong>what to give</strong> the pipeline and <strong>what to expect back</strong>, without needing to read through all the intermediate steps. In this example, the type checker will tell you to give a <code>str</code> to <code>pipeline.feed()</code> and expect a <code>str</code> back.</p>
+<h2 id="what-happens-when-you-call-feed">What Happens When You Call <code>.feed()</code>?</h2>
+<p>When you call <code>.feed()</code>, the pipeline executes each step in sequence, passing the output of one step as the input to the next. The final output is returned to you.</p>
 
 
 

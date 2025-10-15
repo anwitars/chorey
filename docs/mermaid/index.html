@@ -9,10 +9,10 @@
       
       
       
-        <link rel="prev" href="../branch/">
+        <link rel="prev" href="../resilience/">
       
       
-        <link rel="next" href="../context/">
+        <link rel="next" href="../cli/">
       
       
       <link rel="icon" href="../assets/images/favicon.png">
@@ -20,7 +20,7 @@
     
     
       
-        <title>Routing - Conditional Execution - Pype Pipeline Framework</title>
+        <title>Visualization - Pype Pipeline Framework</title>
       
     
     
@@ -72,7 +72,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#control-flow-conditional-routing-with-route" class="md-skip">
+        <a href="#visualization-generating-mermaid-diagrams" class="md-skip">
           Skip to content
         </a>
       
@@ -108,7 +108,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Routing - Conditional Execution
+              Visualization
             
           </span>
         </div>
@@ -358,32 +358,10 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    Routing - Conditional Execution
-    
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../route/" class="md-nav__link">
         
   
   
@@ -394,71 +372,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#route-components" class="md-nav__link">
-    <span class="md-ellipsis">
-      Route Components
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#conditional-routing-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      Conditional Routing Example
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#type-safety-the-union-output-type" class="md-nav__link">
-    <span class="md-ellipsis">
-      Type Safety: The Union Output Type
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#selector-function" class="md-nav__link">
-    <span class="md-ellipsis">
-      Selector Function
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#when-to-use-route" class="md-nav__link">
-    <span class="md-ellipsis">
-      When to Use .route()
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -476,7 +389,7 @@
   
   
   <span class="md-ellipsis">
-    Context - Shared State
+    PypelineContext - Shared State
     
   </span>
   
@@ -514,10 +427,32 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../mermaid/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Visualization
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
@@ -528,6 +463,68 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      How it Works
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-the-mermaid-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      Using the mermaid() Function
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      Output Format
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -590,47 +587,44 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#route-components" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
-      Route Components
+      How it Works
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#conditional-routing-example" class="md-nav__link">
+  <a href="#using-the-mermaid-function" class="md-nav__link">
     <span class="md-ellipsis">
-      Conditional Routing Example
+      Using the mermaid() Function
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#type-safety-the-union-output-type" class="md-nav__link">
+  <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
-      Type Safety: The Union Output Type
+      Example
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      Output Format
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#selector-function" class="md-nav__link">
-    <span class="md-ellipsis">
-      Selector Function
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#when-to-use-route" class="md-nav__link">
-    <span class="md-ellipsis">
-      When to Use .route()
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -650,94 +644,60 @@
 
 
 
-<h1 id="control-flow-conditional-routing-with-route">Control Flow: Conditional Routing with <code>.route()</code></h1>
-<p>While <code>.next()</code> defines a single path and <code>.branch()</code> defines concurrent paths, the <code>.route()</code> method defines <strong>conditional execution paths</strong>. It allows the pipeline to select one step out of several options based on the result of a provided decision function.</p>
-<p>A <code>Route</code> is a special <code>Feeder</code> that takes the output of the preceding step and passes it to a <strong>selector function</strong>. This function returns an integer index, which Pype uses to choose one step to execute from a list of defined choices.</p>
-<h2 id="route-components">Route Components</h2>
-<p>The <code>.route()</code> method requires three main components:</p>
+<h1 id="visualization-generating-mermaid-diagrams">Visualization: Generating Mermaid Diagrams</h1>
+<p>Pype's visualization utility converts the internal, linked structure of your pipeline (<code>Step</code>, <code>Branch</code>, <code>Route</code> objects) into a text-based diagram format called <strong>Mermaid</strong>. This output can be rendered by any tool or platform that supports Mermaid (like GitHub, GitLab, and the official Mermaid Live Editor).</p>
+<h2 id="how-it-works">How it Works</h2>
+<p>The visualization works by recursively traversing the pipeline structure backward, from the final step back to the initial input.</p>
 <ol>
-<li><code>*choices: Step</code>: A variable number of possible next steps. These are the pipeline branches the route can choose from. They may output different types, and the overall output type of the route will be a <strong>fully typed union</strong> of all possible outputs.</li>
-<li><code>selector: Callable[[Input], int]</code>: A function that takes the output of the preceding step and returns a zero-based index corresponding to the chosen step in <code>choices</code>.</li>
-<li><code>decision_label: str | None</code>: An optional label used in the Mermaid visualization to describe the decision point.</li>
+<li><strong>Traversal</strong>: The <code>mermaid(step)</code> function starts at the last step and follows the previous link backward, collecting all pipeline components</li>
+<li><strong>Node Conversion</strong>: Each component is mapped to a specialized Mermaid Node representation</li>
+<li><strong>Input/Output</strong>: A dedicated <strong>Input</strong> node is placed at the start, and an <strong>Output</strong> node is placed at the end.</li>
+<li><strong>Type Labels</strong>: Crucially, the edges (arrows) connecting the nodes are labeled with the <strong>data type</strong> being passed between the steps.</li>
+<li><strong>Control Flow Logic</strong>:</li>
+<li><strong>Steps</strong> are rendered as rectangles with the function or custom name and an optional description.</li>
+<li><strong>Branches</strong> are rendered by connecting the node before the branch to all the first steps within the branches, and all the last steps within the branches to the node after the merge.</li>
+<li><strong>Routes</strong> are rendered as diamond shapes labeled with the <code>decision_label</code>, with labeled arrows (e.g., "Choice 0") leading to the different conditional paths.</li>
 </ol>
-<h2 id="conditional-routing-example">Conditional Routing Example</h2>
-<pre><code class="language-python">from pype import step
-from dataclasses import dataclass
-
-@dataclass
-class Document:
-    id: int
-    content: str
-
-@dataclass
-class Summary:
-    document_id: int
-    summary_text: str
-
-@dataclass
-class FullAnalysis:
-    document_id: int
-    word_count: int
-    sentiment: str
-
-async def fetch_document(doc_id: int) -&gt; Document:
-    # Simulate fetching a document from a database or API
-    return Document(id=doc_id, content=&quot;This is a sample document content.&quot;)
-
-async def summarize_document(doc: Document) -&gt; Summary:
-    # Simulate summarizing the document
-    return Summary(document_id=doc.id, summary_text=&quot;This is a summary.&quot;)
-
-async def analyze_document(doc: Document) -&gt; FullAnalysis:
-    # Simulate performing a full analysis of the document
-    return FullAnalysis(document_id=doc.id, word_count=len(doc.content.split()), sentiment=&quot;Positive&quot;)
-
-async def store_processing_result(result: Summary | FullAnalysis) -&gt; None:
-    # Simulate storing the result
-    print(f&quot;Storing result: {result}&quot;)
-    print(f&quot;Type of result: {type(result)}&quot;)
-
-def selector(doc: Document) -&gt; int:
-    # Route based on document length
-    return 0 if len(doc.content) &lt; 50 else 1
-
-# Define the pipeline with conditional routing
-pipeline = (
-    step(fetch_document)
-    .route(
-        summarize_document,
-        analyze_document,
-        selector=selector,
-        decision_label=&quot;Document Length Check&quot;
-    )
-    .next(store_processing_result)
-)
-</code></pre>
-<h2 id="type-safety-the-union-output-type">Type Safety: The Union Output Type</h2>
-<p>A critical advantage of Pype's <code>Route</code> mechanism is that it correctly handles steps with dissimilar output types. When a <code>Route</code> is defined with different possible outputs, the resulting object's final output type becomes a <code>Union</code> of <strong>all those potential types</strong>. This behavior <strong>preserves strict type safety</strong> for the rest of the pipeline, but it introduces an important requirement for the subsequent step.</p>
-<p>In the example above, the <code>Route</code> can output either a <code>Summary</code> or a <code>FullAnalysis</code>. Therefore, the next step, <code>store_processing_result</code>, must accept an argument of type <code>Summary | FullAnalysis</code>. This ensures that the pipeline remains type-safe and that any mismatches are caught at development time. If the subsequent step expects a different type (or not all possible types), a type checker will raise an error.</p>
-<h2 id="selector-function">Selector Function</h2>
-<p>The <code>selector</code> function is a simple sync or async callable that takes the output of the previous step and returns an integer index. This index corresponds to the position of the desired step in the <code>choices</code> list. The function must ensure that the returned index is valid (i.e., within the range of available choices) to avoid runtime errors.</p>
-<h2 id="when-to-use-route">When to Use <code>.route()</code></h2>
-<p>Use <code>.route()</code> when you need to switch between entirely different processing logic based on data or configuration.</p>
-<table>
-<thead>
-<tr>
-<th>Use Case</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Data Triage</td>
-<td>Route data to different processing steps based on its characteristics (e.g., size, type, source).</td>
-</tr>
-<tr>
-<td>Feature Flags</td>
-<td>Enable or disable certain processing paths based on configuration flags or environment settings. More about <a href="../context/">handling context throughout a pipeline here</a></td>
-</tr>
-</tbody>
-</table>
+<h2 id="using-the-mermaid-function">Using the <code>mermaid()</code> Function</h2>
+<p>The utility is accessed by calling the <code>mermaid()</code> function directly with the final <code>Step</code> object of your pipeline.</p>
+<h2 id="example">Example</h2>
+<p>Assuming you have defined a complex pipeline named <code>analysis_pipeline</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pype</span><span class="w"> </span><span class="kn">import</span> <span class="n">mermaid</span><span class="p">,</span> <span class="n">step</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># (Assume the complex pipeline definition from the Route guide)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># ...</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># 1. Define the pipeline</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">analysis_pipeline</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">step</span><span class="p">(</span><span class="n">fetch_document</span><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="o">.</span><span class="n">route</span><span class="p">(</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="n">step</span><span class="p">(</span><span class="n">summarize_document</span><span class="p">),</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="n">step</span><span class="p">(</span><span class="n">analyze_document</span><span class="p">),</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="n">selector</span><span class="o">=</span><span class="n">selector</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="n">decision_label</span><span class="o">=</span><span class="s2">&quot;Document Size Check&quot;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="o">.</span><span class="n">next</span><span class="p">(</span><span class="n">store_processing_result</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="c1"># 2. Generate the Mermaid code</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">mermaid_code</span> <span class="o">=</span> <span class="n">mermaid</span><span class="p">(</span><span class="n">analysis_pipeline</span><span class="p">)</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="c1"># 3. Print the result</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">mermaid_code</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="output-format">Output Format</h3>
+<p>The output is a string formatted in the Mermaid syntax, ready to be copied and pasted:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>flowchart TD
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    id-7807c6369b204d1a957d2cc64d781c4b --&gt;|&quot;None&quot;| output[&quot;Output&quot;]
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    id-a6c3bc85d6624d95bfd0721858370760 --&gt;|&quot;Summary&quot;| id-7807c6369b204d1a957d2cc64d781c4b[&quot;&lt;b&gt;store_processing_result&lt;/&gt;&quot;]
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    id-ee0dec5fee4e4d38acd2473c22ee1343 --&gt;|&quot;FullAnalysis&quot;| id-7807c6369b204d1a957d2cc64d781c4b[&quot;&lt;b&gt;store_processing_result&lt;/&gt;&quot;]
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    id-3aa2c4f22fdb4269afdd21406da63fe3{&quot;Document Length Check&quot;}
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    id-b1b7dda764394941a31756511d97a76d --&gt;|&quot;Document&quot;| id-3aa2c4f22fdb4269afdd21406da63fe3
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    id-3aa2c4f22fdb4269afdd21406da63fe3 --&gt;|&quot;Choice 0 (Document)&quot;| id-a6c3bc85d6624d95bfd0721858370760[&quot;&lt;b&gt;summarize_document&lt;/&gt;&quot;]
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    id-3aa2c4f22fdb4269afdd21406da63fe3 --&gt;|&quot;Choice 1 (Document)&quot;| id-ee0dec5fee4e4d38acd2473c22ee1343[&quot;&lt;b&gt;analyze_document&lt;/&gt;&quot;]
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    input --&gt;|&quot;int&quot;| id-b1b7dda764394941a31756511d97a76d[&quot;&lt;b&gt;fetch_document&lt;/&gt;&quot;]
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    input[&quot;Input&quot;]
+</span></code></pre></div>
+<p><em>Note: The IDs are generated only for uniqueness and will differ each time.</em></p>
 
 
 
