@@ -1322,7 +1322,7 @@ files = [
     {file = "typing_extensions-4.15.0-py3-none-any.whl", hash = "sha256:f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"},
     {file = "typing_extensions-4.15.0.tar.gz", hash = "sha256:0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466"},
 ]
-markers = {test = "python_version == \"3.12\""}
+markers = {test = "python_version < \"3.13\""}
 
 [[package]]
 name = "typing-inspection"
@@ -1405,5 +1405,5 @@ cli = ["typer"]
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.12"
-content-hash = "7f7c8f78d965f80d7cbc77542c589f73e552e5491fd794f75af84e430449bb07"
+python-versions = ">=3.11"
+content-hash = "315b1342693011836b6d3aefc665b40dab74538e9a7870f72aaa57b55a96dbfa"

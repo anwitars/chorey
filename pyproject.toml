@@ -5,12 +5,25 @@ description = "Asynchronous, Type-Safe Python Pipeline Framework"
 authors = [
     {name = "anwitars", email = "anwitarsbusiness@gmail.com"},
 ]
-requires-python = ">=3.12"
-license = {file = "LICENSE"}
+requires-python = ">=3.11"
+license = "MIT"
+licence-files = ["LICENSE"]
 readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 dependencies = [
     "pydantic (>=2.12.0,<3.0.0)"
 ]
+
+[project.urls]
+Homepage = "https://anwitars.github.io/pype"
 
 [tool.poetry.scripts]
 pype = "pype.cli:app"
