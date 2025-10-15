@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Generator, Iterator, Protocol, TypeGuard
 
-from pype.utils import MissingFeatureError, get_input_output_type_from_step, get_type_name_for_display
+from chorey.utils import MissingFeatureError, get_input_output_type_from_step, get_type_name_for_display
 
 try:
     from uuid import uuid4
@@ -9,7 +9,7 @@ except ImportError as e:
     raise MissingFeatureError("mermaid") from e
 
 if TYPE_CHECKING:
-    from pype import Step
+    from chorey import Step
 
 
 class _UnexpectedTypeError(TypeError):
@@ -270,7 +270,7 @@ def mermaid(step: "Step") -> str:
     https://mermaid.live/
     """
 
-    from pype import Branch, Route, Step
+    from chorey import Branch, Route, Step
 
     # the lines of the mermaid diagram
     lines: list[str] = []

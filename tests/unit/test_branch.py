@@ -2,7 +2,7 @@ from typing import assert_type
 
 import pytest
 
-from pype import Branch, Step, step
+from chorey import Branch, Step, step
 
 
 def test_immutability():

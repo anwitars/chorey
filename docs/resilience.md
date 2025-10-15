@@ -1,10 +1,10 @@
 # Resilience: Retries and Failure Callbacks
 
-Pype allows you to configure individual steps to be resilient to transient errors by automatically retrying failed operations and executing custom side-effect functions on final failure. This resilience logic is defined on a per-step basis.
+Chorey allows you to configure individual steps to be resilient to transient errors by automatically retrying failed operations and executing custom side-effect functions on final failure. This resilience logic is defined on a per-step basis.
 
 ## Failure Configuration
 
-The core of Pype's resilience is configured using two fluent methods on any `Step`:
+The core of Chorey's resilience is configured using two fluent methods on any `Step`:
 
 ### Automatic Retries with `.retry()`
 
@@ -70,8 +70,8 @@ pipeline = (
 
 ## Error Propagation
 
-If a step fails—either on the first attempt without `.retry()` configured, or after the final configured attempt—the original exception is wrapped in a `PypelineError` and raised up the execution chain.
+If a step fails—either on the first attempt without `.retry()` configured, or after the final configured attempt—the original exception is wrapped in a `PipelineError` and raised up the execution chain.
 
-The `PypelineError` provides context about which step failed and what input caused the failure, making debugging easier.
+The `PipelineError` provides context about which step failed and what input caused the failure, making debugging easier.
 
-**Note**: The `.on_failure_do()` callback is guaranteed to execute **before** the final `PypelineError` is raised.
+**Note**: The `.on_failure_do()` callback is guaranteed to execute **before** the final `PipelineError` is raised.

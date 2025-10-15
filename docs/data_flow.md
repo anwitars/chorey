@@ -1,6 +1,6 @@
-# Data Flow in Pype: Single Input, Single Output
+# Data Flow in Chorey: Single Input, Single Output
 
-The core philosophy behind Pype's data flow is simplicity and predictability, achieved through the **single-input/single-output** design paradigm for every individual `Step`.
+The core philosophy behind Chorey's data flow is simplicity and predictability, achieved through the **single-input/single-output** design paradigm for every individual `Step`.
 
 ## The Step Contract
 
@@ -34,7 +34,7 @@ I wanted to keep things simple, so I designed the pipeline to be built using a f
 Here's how you can build a simple pipeline:
 
 ```python
-from pype import step
+from chorey import step
 
 async def a(text: str) -> int:
     return len(text)

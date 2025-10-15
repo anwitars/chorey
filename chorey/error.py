@@ -1,10 +1,10 @@
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from pype.step import Step
+    from chorey.step import Step
 
 
-class PypelineError(Exception):
+class PipelineError(Exception):
     step_name: str
     input: Any
     original_exception: Exception

@@ -1,8 +1,8 @@
 import pytest
 
-from pype import Step
-from pype.error import PypelineError, UnreachableCodeReachedError
-from pype.step import FailureConfig
+from chorey import Step
+from chorey.error import PipelineError, UnreachableCodeReachedError
+from chorey.step import FailureConfig
 
 
 def test_immutability():
@@ -94,7 +94,7 @@ async def test_retry_delay():
         ),
     )
 
-    with pytest.raises(PypelineError):
+    with pytest.raises(PipelineError):
         await step(5)
 
     duration = perf_counter() - start
@@ -115,7 +115,7 @@ async def test_retry_after_all():
     step = Step[int, int, int](func=a, name="a", failure_config=FailureConfig(max_attempts=2))
     next_step = Step(func=b, name="b", previous=step)
 
-    with pytest.raises(PypelineError) as exc_info:
+    with pytest.raises(PipelineError) as exc_info:
         await next_step.feed(5)
 
     exc = exc_info.value
@@ -153,7 +153,7 @@ async def test_on_failure(is_async: bool):
     step = Step[int, int, int](func=a, name="a")
     next_step = step.next(b, name="b").on_failure_do(on_failure)
 
-    with pytest.raises(PypelineError):
+    with pytest.raises(PipelineError):
         await next_step.feed(5)
 
     assert on_failure_called
@@ -162,7 +162,7 @@ async def test_on_failure(is_async: bool):
 def test_step_decorator():
     from typing import assert_type
 
-    from pype import step
+    from chorey import step
 
     async def a(input: int) -> int:
         return input + 1

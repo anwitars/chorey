@@ -7,7 +7,7 @@ Context = TypeVar("Context")
 
 
 @dataclass
-class PypelineContext(Generic[T, Context]):
+class ChoreyContext(Generic[T, Context]):
     """
     Wraps data with additional context information.
     Recommended for use as input and output types for nodes in a pype pipeline,
@@ -18,16 +18,16 @@ class PypelineContext(Generic[T, Context]):
     ```python
     from dataclasses import dataclass
     from typing import TypeVar
-    from pype.context import PypelineContext
-    from pype.node import node
-    from pype.display import print_table_from_node
+    from chorey.context import ChoreyContext
+    from chorey.node import node
+    from chorey.display import print_table_from_node
 
     @dataclass
     class Context:
         id: str
 
     T = TypeVar("T")
-    Input = PypelineContext[T, Context]
+    Input = ChoreyContext[T, Context]
     Output = Input
 
     async def first(input: Input[int]) -> Output[str]:
@@ -42,7 +42,7 @@ class PypelineContext(Generic[T, Context]):
 
     pipeline.feed(Input(data=42, context=Context(id="example")))
 
-    # displays input and output types without the PypelineContext wrapper
+    # displays input and output types without the ChoreyContext wrapper
     # e.g. int -> str -> float
     print(print_table_from_node(pipeline))
     ```
@@ -51,12 +51,12 @@ class PypelineContext(Generic[T, Context]):
     data: T
     context: Context
 
-    def with_data(self, new_data: R) -> "PypelineContext[R, Context]":
+    def with_data(self, new_data: R) -> "ChoreyContext[R, Context]":
         """
-        Creates a new `PypelineContext` with the same context but different data.
+        Creates a new `ChoreyContext` with the same context but different data.
         """
 
-        return PypelineContext(data=new_data, context=self.context)
+        return ChoreyContext(data=new_data, context=self.context)
 
     @property
     def parts(self) -> tuple[T, Context]:

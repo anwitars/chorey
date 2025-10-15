@@ -1,13 +1,13 @@
 from typing import TYPE_CHECKING, Any, Callable, TypeVar, overload
 
-from pype._types import Feeder, FirstInput, Input, Output
-from pype.utils import get_step_func_name
+from chorey._types import Feeder, FirstInput, Input, Output
+from chorey.utils import get_step_func_name
 
 if TYPE_CHECKING:
-    from pype._types import StepFunc
-    from pype.branch import Branch
-    from pype.route import Route
-    from pype.step import Step
+    from chorey._types import StepFunc
+    from chorey.branch import Branch
+    from chorey.route import Route
+    from chorey.step import Step
 
 _A = TypeVar("_A")
 _B = TypeVar("_B")
@@ -60,7 +60,7 @@ class BranchableMixin(Feeder[FirstInput, Input, Output]):
     ) -> "Branch[FirstInput, Output, _A, _B, _C, _D, _E]": ...
 
     def branch(self, *args: "Step"):  # type: ignore
-        from pype.branch import Branch
+        from chorey.branch import Branch
 
         return Branch(steps=list(args), previous=self)
 
@@ -72,7 +72,7 @@ class RoutableMixin(Feeder[FirstInput, Input, Output]):
         selector: Callable[[Output], int],
         decision_label: str | None = None,
     ) -> "Route[FirstInput, Output, _T]":
-        from pype.route import Route
+        from chorey.route import Route
 
         return Route(
             choices=list(choices),
@@ -91,7 +91,7 @@ class NextableMixin(Feeder[FirstInput, Input, Output]):
         description: str | None = None,
         name: str | None = None,
     ) -> "Step[FirstInput, Output, _R]":
-        from pype.step import Step
+        from chorey.step import Step
 
         return Step[FirstInput, Output, _R](
             func=func,
@@ -112,8 +112,8 @@ class GetFirstInputMixin:
                     f"Cannot determine first input type because previous {type(previous)} does not have it",
                 )  # pragma: no cover
         else:
-            from pype.step import Step
-            from pype.utils import get_input_output_type_from_step
+            from chorey.step import Step
+            from chorey.utils import get_input_output_type_from_step
 
             if isinstance(self, Step):
                 input_type, _ = get_input_output_type_from_step(self)

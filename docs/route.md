@@ -2,7 +2,7 @@
 
 While `.next()` defines a single path and `.branch()` defines concurrent paths, the `.route()` method defines **conditional execution paths**. It allows the pipeline to select one step out of several options based on the result of a provided decision function.
 
-A `Route` is a special `Feeder` that takes the output of the preceding step and passes it to a **selector function**. This function returns an integer index, which Pype uses to choose one step to execute from a list of defined choices.
+A `Route` is a special `Feeder` that takes the output of the preceding step and passes it to a **selector function**. This function returns an integer index, which Chorey uses to choose one step to execute from a list of defined choices.
 
 ## Route Components
 
@@ -15,7 +15,7 @@ The `.route()` method requires three main components:
 ## Conditional Routing Example
 
 ```python
-from pype import step
+from chorey import step
 from dataclasses import dataclass
 
 @dataclass
@@ -70,7 +70,7 @@ pipeline = (
 
 ## Type Safety: The Union Output Type
 
-A critical advantage of Pype's `Route` mechanism is that it correctly handles steps with dissimilar output types. When a `Route` is defined with different possible outputs, the resulting object's final output type becomes a `Union` of **all those potential types**. This behavior **preserves strict type safety** for the rest of the pipeline, but it introduces an important requirement for the subsequent step.
+A critical advantage of Chorey's `Route` mechanism is that it correctly handles steps with dissimilar output types. When a `Route` is defined with different possible outputs, the resulting object's final output type becomes a `Union` of **all those potential types**. This behavior **preserves strict type safety** for the rest of the pipeline, but it introduces an important requirement for the subsequent step.
 
 In the example above, the `Route` can output either a `Summary` or a `FullAnalysis`. Therefore, the next step, `store_processing_result`, must accept an argument of type `Summary | FullAnalysis`. This ensures that the pipeline remains type-safe and that any mismatches are caught at development time. If the subsequent step expects a different type (or not all possible types), a type checker will raise an error.
 

@@ -1,6 +1,6 @@
 # Visualization: Generating Mermaid Diagrams
 
-Pype's visualization utility converts the internal, linked structure of your pipeline (`Step`, `Branch`, `Route` objects) into a text-based diagram format called **Mermaid**. This output can be rendered by any tool or platform that supports Mermaid (like GitHub, GitLab, and the official Mermaid Live Editor).
+Chorey's visualization utility converts the internal, linked structure of your pipeline (`Step`, `Branch`, `Route` objects) into a text-based diagram format called **Mermaid**. This output can be rendered by any tool or platform that supports Mermaid (like GitHub, GitLab, and the official Mermaid Live Editor).
 
 ## How it Works
 
@@ -24,7 +24,7 @@ The utility is accessed by calling the `mermaid()` function directly with the fi
 Assuming you have defined a complex pipeline named `analysis_pipeline`:
 
 ```python
-from pype import mermaid, step
+from chorey import mermaid, step
 # (Assume the complex pipeline definition from the Route guide)
 # ...
 

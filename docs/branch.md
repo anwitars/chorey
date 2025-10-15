@@ -7,7 +7,7 @@ A `Branch` is a special `Feeder` that takes the output of the preceding step and
 ## Parallel Execution Example
 
 ```python
-from pype import step
+from chorey import step
 from dataclasses import dataclass
 
 

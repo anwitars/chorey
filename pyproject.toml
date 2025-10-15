@@ -1,5 +1,5 @@
 [project]
-name = "pype"
+name = "chorey"
 version = "0.1.0"
 description = "Asynchronous, Type-Safe Python Pipeline Framework"
 authors = [
@@ -23,10 +23,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://anwitars.github.io/pype"
+Homepage = "https://anwitars.github.io/chorey"
 
 [tool.poetry.scripts]
-pype = "pype.cli:app"
+chorey = "chorey.cli:app"
 
 [project.optional-dependencies]
 cli = [
@@ -54,17 +54,17 @@ pymdown-extensions = "^10.16.1"
 line-length = 120
 
 [tool.pytest.ini_options]
-addopts = "--cov=pype --cov-report=term-missing"
+addopts = "--cov=chorey --cov-report=term-missing"
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source = ["pype"]
+source = ["chorey"]
 omit = [
-    "pype/main.py",
-    "pype/cli.py",
+    "chorey/main.py",
+    "chorey/cli.py",
 
     # I will test mermaid later, until then, manually testing it
-    "pype/mermaid.py",
+    "chorey/mermaid.py",
 ]
 
 [tool.coverage.report]

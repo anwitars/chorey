@@ -1,15 +1,15 @@
 # CLI
 
-The Pype CLI provides a simple interface to execute any defined pipeline directly from the command line, enabling quick testing and operational use. The CLI uses `typer` for command definition and is executed via the `pype` command.
+The Chorey CLI provides a simple interface to execute any defined pipeline directly from the command line, enabling quick testing and operational use. The CLI uses `typer` for command definition and is executed via the `chorey` command.
 
-## `pype run`
+## `chorey run`
 
 Executes a specified pipeline with a provided input value.
 
 ### Syntax
 
 ```bash
-pype run <pipeline_path> --input <input_value>
+chorey run <pipeline_path> --input <input_value>
 ```
 
 ### Arguments and Options
@@ -41,16 +41,16 @@ pype run <pipeline_path> --input <input_value>
 
 ### Limitations
 
-- `PypelineContext` [cannot be used as of now](context.md#cli-limitation).
+- `ChoreyContext` [cannot be used as of now](context.md#cli-limitation).
 
-## `pype mermaid`
+## `chorey mermaid`
 
 Generates and prints the Mermaid diagram representation of a specified pipeline.
 
 ### Syntax
 
 ```bash
-pype visualize <pipeline_path>
+chorey visualize <pipeline_path>
 ```
 
 ### Arguments

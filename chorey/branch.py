@@ -3,12 +3,12 @@ from dataclasses import dataclass, field
 from types import EllipsisType
 from typing import TYPE_CHECKING, Any, Generic, TypeVar, TypeVarTuple
 
-from pype._types import Feeder, FirstInput, Input, StepFunc
-from pype.mixins import GetFirstInputMixin
-from pype.utils import get_step_func_name
+from chorey._types import Feeder, FirstInput, Input, StepFunc
+from chorey.mixins import GetFirstInputMixin
+from chorey.utils import get_step_func_name
 
 if TYPE_CHECKING:
-    from pype.step import Step
+    from chorey.step import Step
 
 OrderedOutcomes = TypeVarTuple("OrderedOutcomes")
 R = TypeVar("R")
@@ -57,7 +57,7 @@ class Branch(
         name: str | None = None,
         description: str | None = None,
     ) -> "Step[FirstInput, tuple[*OrderedOutcomes], R]":
-        from pype.step import Step
+        from chorey.step import Step
 
         return Step(
             func=func,

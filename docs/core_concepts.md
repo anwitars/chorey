@@ -27,11 +27,11 @@ As the name suggests, a `Feeder` is responsible for **"feeding" data through a p
 - If it's the node's turn to process data locally, it is executed via `__call__` with the input of type `Input`.
 - If `.feed()` is called, it triggers a **backward traversal** to the pipeline's starting point, taking an input of type `FirstInput`, and processes data through the entire chain of `Feeder`s until it reaches the node itself, returning the final output of type `Output`.
 
-All nodes defined in Pype are `Feeder`s, including `Step`, `Branch` and `Route`.
+All nodes defined in Chorey are `Feeder`s, including `Step`, `Branch` and `Route`.
 
 ## The Three Type Arguments
 
-The three generic type arguments are the foundation of Pype's **strict, end-to-end type safety**.
+The three generic type arguments are the foundation of Chorey's **strict, end-to-end type safety**.
 
 | Type Argument | Role | Type-lifetime | Description |
 |---------------|------|---------------|-------------|

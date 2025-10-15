@@ -2,7 +2,7 @@ from typing import Any, assert_type
 
 import pytest
 
-from pype import Route, Step, step
+from chorey import Route, Step, step
 
 
 @pytest.mark.asyncio

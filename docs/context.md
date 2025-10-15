@@ -1,28 +1,28 @@
-# PypelineContext: A Datastructure for Managing Pipeline State
+# ChoreyContext: A Datastructure for Managing Pipeline State
 
-In a complex pipeline, you may need to share state or context between various steps (e.g. configuration, database session, etc.). Pype provides a built-in way to manage this shared state using the `PypelineContext` class.
+In a complex pipeline, you may need to share state or context between various steps (e.g. configuration, database session, etc.). Chorey provides a built-in way to manage this shared state using the `ChoreyContext` class.
 
-## Structure of `PypelineContext`
+## Structure of `ChoreyContext`
 
-`PypelineContext[T, Context]` is a basic generic dataclass:
+`ChoreyContext[T, Context]` is a basic generic dataclass:
 
 ```python
 @dataclass
-class PypelineContext(Generic[T, Context]):
+class ChoreyContext(Generic[T, Context]):
     data: T
     context: Context
 
-    def with_data(self, new_data: R) -> "PypelineContext[R, Context]":
-        return PypelineContext(data=new_data, context=self.context)
+    def with_data(self, new_data: R) -> "ChoreyContext[R, Context]":
+        return ChoreyContext(data=new_data, context=self.context)
 
     @property
     def parts(self) -> tuple[T, Context]:
         return (self.data, self.context)
 ```
 
-Due to how simple it is, one might think that it is not worth using or they can just implement something similar on their own. However, `PypelineContext` is tightly integrated with Pype's type system and pipeline mechanics, making it a powerful tool for managing shared state in a type-safe manner. And when visualizing a pipeline that uses `PypelineContext`, the context type is not shown in the diagram, keeping it clean and focused on the main data flow.
+Due to how simple it is, one might think that it is not worth using or they can just implement something similar on their own. However, `ChoreyContext` is tightly integrated with Chorey's type system and pipeline mechanics, making it a powerful tool for managing shared state in a type-safe manner. And when visualizing a pipeline that uses `ChoreyContext`, the context type is not shown in the diagram, keeping it clean and focused on the main data flow.
 
-## Using `PypelineContext`
+## Using `ChoreyContext`
 
 Let's look at the previous example from routing:
 
@@ -30,7 +30,7 @@ Let's look at the previous example from routing:
 from dataclasses import dataclass
 from typing import TypeVar
 
-from pype import PypelineContext, step
+from chorey import ChoreyContext, step
 
 
 @dataclass(frozen=True)
@@ -60,12 +60,12 @@ class FullAnalysis:
 
 # helper types to make the signatures cleaner
 T = TypeVar("T")
-Input = PypelineContext[T, Context]
+Input = ChoreyContext[T, Context]
 Output = Input
 
 
 async def fetch_document(input: Input[int]) -> Output[Document]:
-    # unpack the PypelineContext to work with its parts
+    # unpack the ChoreyContext to work with its parts
     doc_id, ctx = input.parts
 
     # simulate fetching a document from a database or API
@@ -75,7 +75,7 @@ async def fetch_document(input: Input[int]) -> Output[Document]:
 
 
 async def summarize_document(input: Input[Document]) -> Output[Summary]:
-    # unpack the PypelineContext to work with its parts
+    # unpack the ChoreyContext to work with its parts
     doc, ctx = input.parts
 
     # simulate summarizing the document
@@ -116,9 +116,9 @@ pipeline = (
 )
 ```
 
-In this example, we define a `Context` dataclass that holds shared state for the pipeline. Each step now accepts and returns a `PypelineContext`, which wraps both the step's main data and the shared context.
+In this example, we define a `Context` dataclass that holds shared state for the pipeline. Each step now accepts and returns a `ChoreyContext`, which wraps both the step's main data and the shared context.
 
-When implementing each step, you can unpack the `PypelineContext` to access both the main data and the context. After processing, use the `.with_data()` method to create a new `PypelineContext` with updated data while preserving the context.
+When implementing each step, you can unpack the `ChoreyContext` to access both the main data and the context. After processing, use the `.with_data()` method to create a new `ChoreyContext` with updated data while preserving the context.
 
 This approach ensures that all steps in the pipeline have access to the shared context, allowing for more flexible and powerful data processing workflows.
 

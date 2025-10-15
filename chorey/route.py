@@ -1,11 +1,11 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Callable, TypeVar
 
-from pype._types import Feeder, FirstInput, Input, Output
-from pype.mixins import BranchableMixin, GetFirstInputMixin, NextableMixin, RoutableMixin
+from chorey._types import Feeder, FirstInput, Input, Output
+from chorey.mixins import BranchableMixin, GetFirstInputMixin, NextableMixin, RoutableMixin
 
 if TYPE_CHECKING:
-    from pype.step import Step
+    from chorey.step import Step
 
 T = TypeVar("T")
 

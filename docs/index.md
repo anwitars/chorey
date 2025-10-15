@@ -1,22 +1,22 @@
-# Welcome to Pype: The Asynchronous, Type-Safe Python Pipeline Framework
+# Welcome to Chorey: The Asynchronous, Type-Safe Python Pipeline Framework
 
-**Pype** is a modern, lightweight, and highly testable framework for building complex data and control flows in Python. It allows you to chain asynchronous functions, manage retries, handle parallel processing, and implement conditional routing, **all while preserving end-to-end type safety**.
+**Chorey** is a modern, lightweight, and highly testable framework for building complex data and control flows in Python. It allows you to chain asynchronous functions, manage retries, handle parallel processing, and implement conditional routing, **all while preserving end-to-end type safety**.
 
 ## Key Features
 
-- **Asynchronous by Design**: Built on `asyncio`, Pype ensures your pipelines run efficiently and non-blockingly, perfect for I/O-bound tasks like calling external APIs or interacting with databases.
+- **Asynchronous by Design**: Built on `asyncio`, Chorey ensures your pipelines run efficiently and non-blockingly, perfect for I/O-bound tasks like calling external APIs or interacting with databases.
 - **Intuitive Chaining (`.next()`)**: Construct complex sequences of operations using a clean, fluent API.
 - **Advanced Control Flow**:
   - **Parallelism (`.branch()`)**: Run multiple independent steps concurrently, merging the results into an **order-aware, typed** tuple.
   - **Conditionals (`.route()`)**: Define dynamic execution paths based on the output of a previous step that can be piped into further processing **with the union type of all possible outputs**.
-- **Type Safety & Introspection**: Pype enforces strict type contracts between steps and can introspect the required input type of the entire pipeline.
+- **Type Safety & Introspection**: Chorey enforces strict type contracts between steps and can introspect the required input type of the entire pipeline.
 - **Resilience**: Built-in support for retries and custom failure callbacks (`.retry()`, `.on_failure_do()`).
 - **Visualization**: Automatically generate **Mermaid** diagrams for any pipeline, providing clear visual debugging for even the most complex flows.
 
 ## Quick Start Example
 
 ```python
-from pype import step
+from chorey import step
 from dataclasses import dataclass
 
 @dataclass
@@ -51,11 +51,11 @@ if __name__ == "__main__":
 
 | Guide | Description |
 |-------|-------------|
-| [Core Concepts](core_concepts.md) | Dive deeper into Pype's foundational concepts like `Feeder`, type arguments, and pipeline structure |
+| [Core Concepts](core_concepts.md) | Dive deeper into Chorey's foundational concepts like `Feeder`, type arguments, and pipeline structure |
 | [Data Flow](data_flow.md) | Understand how data and state are passed between steps |
 | [Branching - Concurrent Execution](branch.md) | Learn how to run multiple steps in parallel and combine their results |
 | [Routing - Conditional Execution](route.md) | Discover how to implement conditional logic in your pipelines |
-| [PypelineContext - Shared State](context.md) | Explore how to manage shared state across your pipeline steps |
+| [ChoreyContext - Shared State](context.md) | Explore how to manage shared state across your pipeline steps |
 | [Resilience](resilience.md) | Configure steps to automatically retry on failure or execute custom side effects |
 | [Visualization](mermaid.md) | Generate Mermaid diagrams to visualize your pipeline structure |
 | [CLI](cli.md) | Learn how to run pipelines directly from the command line |

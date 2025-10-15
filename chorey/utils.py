@@ -3,11 +3,11 @@ from typing import TYPE_CHECKING, Any, TypeVar, get_args, get_origin
 
 from pydantic import BaseModel
 
-from pype._types import StepFunc
-from pype.context import PypelineContext
+from chorey._types import StepFunc
+from chorey.context import ChoreyContext
 
 if TYPE_CHECKING:
-    from pype.step import Step
+    from chorey.step import Step
 
 Input = TypeVar("Input")
 Output = TypeVar("Output")
@@ -54,9 +54,9 @@ def get_type_name_for_display(
     Get a user-friendly name for a type, suitable for display in the pipeline visualization.
     """
 
-    # unwrap PypelineContext's data type for display purposes, as context does not matter
+    # unwrap ChoreyContext's data type for display purposes, as context does not matter
     # in the visualization
-    if unwrap_pypeline_context and get_origin(ty) is PypelineContext:
+    if unwrap_pypeline_context and get_origin(ty) is ChoreyContext:
         ty, _ = get_args(ty)
 
     if args := get_args(ty):
@@ -97,7 +97,7 @@ class PipelineDoesNotExistError(ImportPipelineError):
 
 
 def import_pipeline(path: str) -> "Step":
-    from pype.step import Step
+    from chorey.step import Step
 
     if not path.count(":") == 1:
         raise InvalidPipelinePathError(path)

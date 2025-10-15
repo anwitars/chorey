@@ -1,7 +1,7 @@
 import asyncio
 from typing import Annotated
 
-from pype.utils import MissingFeatureError, import_pipeline, parse_cli_input
+from chorey.utils import MissingFeatureError, import_pipeline, parse_cli_input
 
 try:
     import typer
@@ -10,13 +10,13 @@ except ImportError:
 
 
 app = typer.Typer(
-    name="pype",
-    help="A CLI tool to run and visualize pype pipelines defined in Python modules.",
+    name="chorey",
+    help="A CLI tool to run and visualize Chorey pipelines defined in Python modules.",
 )
 
 
 @app.command(
-    short_help="Run a pype pipeline defined in a Python module.",
+    short_help="Run a Chorey pipeline defined in a Python module.",
 )
 def run(
     pipeline_path: str = typer.Argument(
@@ -49,7 +49,7 @@ def visualize(
         help="Path to the pipeline module, e.g., 'my_pipeline.py' or 'my_module:my_pipeline'",
     ),
 ):
-    from pype import mermaid
+    from chorey import mermaid
 
     pipeline = import_pipeline(pipeline_path)
     print(mermaid(pipeline))

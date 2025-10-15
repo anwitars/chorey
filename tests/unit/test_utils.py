@@ -4,9 +4,9 @@ from typing import Any, assert_type
 import pytest
 from pydantic import BaseModel
 
-from pype.context import PypelineContext
-from pype.step import Step, step
-from pype.utils import get_input_output_type_from_step, get_type_name_for_display
+from chorey.context import ChoreyContext
+from chorey.step import Step, step
+from chorey.utils import get_input_output_type_from_step, get_type_name_for_display
 
 
 class TestGetInputOutputTypeFromStep:
@@ -34,32 +34,32 @@ class TestGetInputOutputTypeFromStep:
 class TestImportPipeline:
     @pytest.mark.asyncio
     async def test_ok(self):
-        from pype.utils import import_pipeline
+        from chorey.utils import import_pipeline
 
         pipeline = import_pipeline("tests.assets.pipeline_to_import:pipeline")
         assert await pipeline.feed(3) == 8
 
     @pytest.mark.parametrize("path", ["", "no_variable", "too:many:colons"])
     def test_invalid_path(self, path: str):
-        from pype.utils import InvalidPipelinePathError, import_pipeline
+        from chorey.utils import InvalidPipelinePathError, import_pipeline
 
         with pytest.raises(InvalidPipelinePathError, match="'module.submodule:variable_name'"):
             import_pipeline(path)
 
     def test_invalid_module(self):
-        from pype.utils import PipelineModuleDoesNotExistError, import_pipeline
+        from chorey.utils import PipelineModuleDoesNotExistError, import_pipeline
 
         with pytest.raises(PipelineModuleDoesNotExistError, match="'tests.invalid_assets.pipeline_to_import'"):
             import_pipeline("tests.invalid_assets.pipeline_to_import:pipeline")
 
     def test_invalid_variable(self):
-        from pype.utils import PipelineDoesNotExistError, import_pipeline
+        from chorey.utils import PipelineDoesNotExistError, import_pipeline
 
         with pytest.raises(PipelineDoesNotExistError, match="'invalid_pipeline'"):
             import_pipeline("tests.assets.pipeline_to_import:invalid_pipeline")
 
     def test_invalid_var_type(self):
-        from pype.utils import import_pipeline
+        from chorey.utils import import_pipeline
 
         with pytest.raises(TypeError, match="'not_a_pipeline' is not a Step instance"):
             import_pipeline("tests.assets.pipeline_to_import:not_a_pipeline")
@@ -84,7 +84,7 @@ class TestParseCliInput:
         ],
     )
     def test_ok(self, input_str: str, expected: Any):
-        from pype.utils import parse_cli_input
+        from chorey.utils import parse_cli_input
 
         assert parse_cli_input(input_str, type(expected)) == expected
 
@@ -99,7 +99,7 @@ class TestParseCliInput:
         ],
     )
     def test_error(self, input_str: str | None, to_type: type, exc_type: type[Exception]):
-        from pype.utils import parse_cli_input
+        from chorey.utils import parse_cli_input
 
         with pytest.raises(exc_type):
             parse_cli_input(input_str, to_type)
@@ -114,25 +114,25 @@ def test_get_type_name_for_display():
     # special cases
     assert get_type_name_for_display(type(None)) == "None"
 
-    # for PypelineContext, we only care about the data type
-    assert get_type_name_for_display(PypelineContext[set[bool], int]) == "set[bool]"
+    # for ChoreyContext, we only care about the data type
+    assert get_type_name_for_display(ChoreyContext[set[bool], int]) == "set[bool]"
 
 
 @pytest.mark.asyncio
-async def test_pypeline_context():
+async def test_chorey_context():
     @dataclass
     class Context:
         # just to have some context data
         id: str = field(default="example")
 
-    async def a(input: PypelineContext[str, Context]) -> PypelineContext[int, Context]:
+    async def a(input: ChoreyContext[str, Context]) -> ChoreyContext[int, Context]:
         data, ctx = input.parts
 
         assert ctx.id == "example"
 
         return input.with_data(len(data))
 
-    async def b(input: PypelineContext[int, Context]) -> float:
+    async def b(input: ChoreyContext[int, Context]) -> float:
         data, ctx = input.parts
 
         assert ctx.id == "example"
@@ -141,10 +141,10 @@ async def test_pypeline_context():
 
     pipeline = step(a).next(b)
 
-    result = await pipeline.feed(PypelineContext(data="hello", context=Context(id="example")))
+    result = await pipeline.feed(ChoreyContext(data="hello", context=Context(id="example")))
 
     assert result == 2.5
-    assert_type(pipeline, Step[PypelineContext[str, Context], PypelineContext[int, Context], float])
+    assert_type(pipeline, Step[ChoreyContext[str, Context], ChoreyContext[int, Context], float])
 
 
 def test_get_first_input_mixin():

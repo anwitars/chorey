@@ -1,4 +1,4 @@
-site_name: Pype Pipeline Framework
+site_name: Chorey Pipeline Framework
 site_dir: ./docs-site
 
 nav:
@@ -8,7 +8,7 @@ nav:
     - Data Flow: data_flow.md
     - 'Branching - Concurrent Execution': branch.md
     - 'Routing - Conditional Execution': route.md
-    - 'PypelineContext - Shared State': context.md
+    - 'ChoreyContext - Shared State': context.md
     - Resilience: resilience.md
     - Visualization: mermaid.md
     - CLI: cli.md

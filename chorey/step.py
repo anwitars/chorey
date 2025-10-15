@@ -7,10 +7,10 @@ from pydantic import BaseModel
 from pydantic import ConfigDict as ModelConfig
 from pydantic import Field
 
-from pype._types import Feeder, FirstInput, Input, Output, StepFunc
-from pype.error import PypelineError, UnreachableCodeReachedError
-from pype.mixins import BranchableMixin, GetFirstInputMixin, NextableMixin, RoutableMixin
-from pype.utils import get_step_func_name
+from chorey._types import Feeder, FirstInput, Input, Output, StepFunc
+from chorey.error import PipelineError, UnreachableCodeReachedError
+from chorey.mixins import BranchableMixin, GetFirstInputMixin, NextableMixin, RoutableMixin
+from chorey.utils import get_step_func_name
 
 R = TypeVar("R")
 
@@ -99,7 +99,7 @@ class Step(
                         else:
                             failure_config.on_failure(input, e)
 
-                    raise PypelineError(step=self, original_exception=e, input=input) from e
+                    raise PipelineError(step=self, original_exception=e, input=input) from e
                 else:
                     if failure_config.delay_seconds > 0:
                         await asyncio.sleep(failure_config.delay_seconds)
