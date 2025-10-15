@@ -1,0 +1,45 @@
+site_name: Pype Pipeline Framework
+site_dir: site
+
+nav:
+  - Home: index.md
+  - Guide:
+    - Core Concepts: core_concepts.md
+    - Data Flow: data_flow.md
+    - 'Branching - Concurrent Execution': branch.md
+    - 'Routing - Conditional Execution': route.md
+    - 'PypelineContext - Shared State': context.md
+    - Resilience: resilience.md
+    - Visualization: mermaid.md
+    - CLI: cli.md
+
+plugins:
+    - search
+    # docstrings will be supported later
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences

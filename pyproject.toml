@@ -7,7 +7,6 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "uuid[mermaid] (>=1.30,<2.0)",
     "pydantic (>=2.12.0,<3.0.0)"
 ]
 
@@ -15,14 +14,9 @@ dependencies = [
 pype = "pype.cli:app"
 
 [project.optional-dependencies]
-display = [
-    "rich (>=14.2.0,<15.0.0)"
-]
 cli = [
     "typer (>=0.19.2,<0.20.0)",
-    "rich (>=14.2.0,<15.0.0)"
 ]
-
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
@@ -36,6 +30,10 @@ pytest-cov = "^7.0.0"
 
 [tool.poetry.group.dev.dependencies]
 black = "^25.9.0"
+mkdocs = "^1.6.1"
+mkdocs-material = "^9.6.21"
+mkdocstrings = {extras = ["python"], version = "^0.30.1"}
+pymdown-extensions = "^10.16.1"
 
 [tool.black]
 line-length = 120
